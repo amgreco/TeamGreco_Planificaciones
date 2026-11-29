@@ -1,0 +1,230 @@
+{
+ "at": 1795990781873,
+ "cols": {
+  "alumnos": [
+   {
+    "id": "2rvrc6lhy04ksencqulq",
+    "data": {
+     "codigo": "342938",
+     "creado": 1795970286989,
+     "nombre": "Andres"
+    }
+   },
+   {
+    "id": "3jcxnf37m1bdv2q9f01c",
+    "data": {
+     "codigo": "461908",
+     "creado": 1795970279259,
+     "nombre": "Sandra"
+    }
+   },
+   {
+    "id": "5h282rkex6my3sxohtfi",
+    "data": {
+     "codigo": "661099",
+     "creado": 1795970218841,
+     "nombre": "Xoa"
+    }
+   },
+   {
+    "id": "byx3mzlqwwmqhfq1abfa",
+    "data": {
+     "codigo": "273491",
+     "creado": 1795367478923,
+     "nombre": "Adrian"
+    }
+   },
+   {
+    "id": "c7gjrvyggesfzwofqdet",
+    "data": {
+     "codigo": "271730",
+     "creado": 1795970275883,
+     "nombre": "Emma"
+    }
+   },
+   {
+    "id": "cn7i07mixm9kllf1m3ct",
+    "data": {
+     "codigo": "160338",
+     "creado": 1795970291399,
+     "nombre": "Ricky"
+    }
+   },
+   {
+    "id": "f3kg163n0lp98sy48yjj",
+    "data": {
+     "codigo": "232550",
+     "creado": 1795970268955,
+     "nombre": "Julia"
+    }
+   },
+   {
+    "id": "hmfp8x9nwu7ci2wxsl4i",
+    "data": {
+     "codigo": "736804",
+     "creado": 1795970272592,
+     "nombre": "Facu"
+    }
+   },
+   {
+    "id": "hojon3xgghbksmneawvn",
+    "data": {
+     "codigo": "444189",
+     "creado": 1795970244452,
+     "nombre": "Lu"
+    }
+   },
+   {
+    "id": "k5t3rzoyh26qi9lc756v",
+    "data": {
+     "codigo": "386105",
+     "creado": 1795970255928,
+     "nombre": "Canta"
+    }
+   },
+   {
+    "id": "m5la1mll5uniixvtinmr",
+    "data": {
+     "codigo": "143945",
+     "creado": 1795970260178,
+     "nombre": "Gas"
+    }
+   },
+   {
+    "id": "u2s1mtxt1etjtyb4ykp5",
+    "data": {
+     "codigo": "374036",
+     "creado": 1795367772828,
+     "nombre": "Flor"
+    }
+   },
+   {
+    "id": "ua1uhp6yizxwcmo4wiap",
+    "data": {
+     "codigo": "702516",
+     "creado": 1795970282783,
+     "nombre": "Ari"
+    }
+   },
+   {
+    "id": "y9eqcyp7khdgvkzvvkpu",
+    "data": {
+     "codigo": "379721",
+     "creado": 1795970264547,
+     "nombre": "Maxi"
+    }
+   }
+  ],
+  "planificaciones": [],
+  "plantillas": [
+   {
+    "id": "p375x2u",
+    "data": {
+     "actualizado": 1795990741393,
+     "detalle": "Día 1 \nWarm up: \n3 rondas \nBuenos dias 8-6-4 subiendo el peso \nSit ups con peso 15 \nO.h. holds 20\" \n\nSentadilla barra alta 3x1 (80%) \nEstocadas con barra 4x6 con el último peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x10-10-8-8 (al ponerse pesado, no extender del todo las rodillas) \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30 \nPlancha con peso 3x1' \n\n\nDía 2 \nWarm up: \n4 rondas \nBird DOGS 8/8\nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio) \n\nLarsen press con pausa 3x1 (80%)\nPress banca con manc. Inclinado 3x8 (poner el banco bien bajito) \nPress militar 2x10 2x8 2x6\nCruces en polea 3x15 aguantar 1\" en la máxima contracción \nVuelos laterales 2x10 2x20 \nFrancés con mancuerna 4x10 \nRUEDITA abd o STRICT T2B 3x12 \n\n\nDía 3 \nWarm up: \n3 rondas\nBuenos días con banda \nPlancha con peso 1' \n\nPeso muerto agarre de snatch 2x1 (77%) si quieren pueden usar straps \nRemo colgado 3x6 pesado \nRemo inclinado con mancuernas ambos brazos 3x10 aguantar 1\" en máxima contracción \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba \nCrunch en polea alta 4x15 pesado",
+     "orden": -1795990324356.25,
+     "titulo": "100"
+    }
+   },
+   {
+    "id": "p375x2v",
+    "data": {
+     "actualizado": 1795990694232,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 3x2 (83/85%) \n-press de banca spoto 3x3 (82%) \n-sentadilla por delante o Hack 3x10 (RPE 7) \n-buenos dias pesado 3x10-8-6 \n-plancha copenhague 3x10\"/10\" \n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales\n\n-Press banca agarre cerrado 3x3 (65%) \n-Aperturas con mancuernas 3x10 \n-Tate press 2x15 \n-extensiones de tríceps en polea o con mancuernas 4x10 \n-vuelos posteriores sentado 4x10 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conve c/ 2\" pausa en la salida (a 5 cm del piso) 2x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x12 \n-Face pull con banda o polea 3x15 \n-curl de biceps con barra Z 4x12",
+     "orden": -1795990325356.25,
+     "titulo": "101"
+    }
+   },
+   {
+    "id": "p375x2w",
+    "data": {
+     "actualizado": 1795990621465,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 4x2 (83/85%) \n-press de banca spoto 4x3 (82%) \n-sentadilla por delante o Hack 3x8 (RPE 7) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x15\"/15\" \n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 4x3 (65%) \n-Aperturas con mancuernas 3x8 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 5 cm del piso) 3x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "orden": -1795990338733.125,
+     "titulo": "102"
+    }
+   },
+   {
+    "id": "p375x2x",
+    "data": {
+     "actualizado": 1795990669496,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat\n6 buenos días progresivo \n3 oh squat con disco\n6 sit ups con peso o máquina ghd o de ABS\n\n-sentadilla barra baja con pausa 4x1 (85%)\n-press de banca spoto 3x3 (85%) \n-sentadilla por delante o Hack 3x6 (RPE 8) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x20\"/20\" \n\n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 3x3 (67%) \n-Aperturas con mancuernas 3x6 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs  \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 3 cm del piso) 3x3 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "orden": -1795990352110,
+     "titulo": "103"
+    }
+   },
+   {
+    "id": "p375x2y",
+    "data": {
+     "actualizado": 1795990548047,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n4 deck squat \n8 buenos días progresivo \n4 oh squat con disco \n8 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 3x1 (87%) \n-press de banca spoto 2x3 (87%) \n-sentadilla por delante o Hack 3x6 (RPE 8) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x20\"/20\" \n\n\nDía 2 \nWarm up: \n4 rondas:\n6/6 T push ups (subiendo explosivo)\n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 2x3 (70%) \n-Aperturas con mancuernas 3x6 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 2 cm del piso) 3x2 85% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "orden": -1795990459125,
+     "titulo": "104"
+    }
+   },
+   {
+    "id": "p375x2z",
+    "data": {
+     "actualizado": 1795990503536,
+     "detalle": "Día 1\nWarm up: \n2 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso \n\n-sentadilla barra baja con pausa 3x2 (83/85%) \n-press de banca spoto 3x3 (82%) \n-sentadilla por delante o Hack 3x10 (RPE 7) \n-buenos dias pesado 3x10-8-6 \n-plancha copenhague 3x10\"/10\" \n\nDía 2 \nWarm up: \n2 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales\n\n-Press banca agarre cerrado 3x3 (65%) \n-Aperturas con mancuernas 3x10 \n-Tate press 2x15 \n-extensiones de tríceps en polea o con mancuernas 4x10 \n-vuelos posteriores sentado 4x10 \n\nDía 3 \nWarm up: \n2 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conve c/ 2\" pausa en la salida (a 5 cm del piso) 2x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x12 \n-Face pull con banda o polea 3x15 \n-curl de biceps con barra Z 4x12",
+     "orden": -1795990459625,
+     "titulo": "105"
+    }
+   },
+   {
+    "id": "pyjb9p3",
+    "data": {
+     "actualizado": 1795990747033,
+     "detalle": "Día 1 \nWarm up: \n3 rondas \nBuenos dias 8-6-4 subiendo el peso \nSit ups con peso 15 \nO.h. holds 20\" \n\nSentadilla barra alta 3x1 (80%) \nEstocadas con barra 4x6 con el último peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x10-10-8-8 (al ponerse pesado, no extender del todo las rodillas) \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30 \nPlancha con peso 3x1' \n\n\nDía 2 \nWarm up: \n4 rondas \nBird DOGS 8/8\nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio) \n\nLarsen press con pausa 3x1 (80%)\nPress banca con manc. Inclinado 3x8 (poner el banco bien bajito) \nPress militar 2x10 2x8 2x6\nCruces en polea 3x15 aguantar 1\" en la máxima contracción \nVuelos laterales 2x10 2x20 \nFrancés con mancuerna 4x10 \nRUEDITA abd o STRICT T2B 3x12 \n\n\nDía 3 \nWarm up: \n3 rondas\nBuenos días con banda \nPlancha con peso 1' \n\nPeso muerto agarre de snatch 2x1 (77%) si quieren pueden usar straps \nRemo colgado 3x6 pesado \nRemo inclinado con mancuernas ambos brazos 3x10 aguantar 1\" en máxima contracción \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba \nCrunch en polea alta 4x15 pesado",
+     "eliminada": true,
+     "titulo": "100A"
+    }
+   },
+   {
+    "id": "pyjb9q0",
+    "data": {
+     "actualizado": 1795990699303,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 3x2 (83/85%) \n-press de banca spoto 3x3 (82%) \n-sentadilla por delante o Hack 3x10 (RPE 7) \n-buenos dias pesado 3x10-8-6 \n-plancha copenhague 3x10\"/10\" \n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales\n\n-Press banca agarre cerrado 3x3 (65%) \n-Aperturas con mancuernas 3x10 \n-Tate press 2x15 \n-extensiones de tríceps en polea o con mancuernas 4x10 \n-vuelos posteriores sentado 4x10 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conve c/ 2\" pausa en la salida (a 5 cm del piso) 2x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x12 \n-Face pull con banda o polea 3x15 \n-curl de biceps con barra Z 4x12",
+     "eliminada": true,
+     "titulo": "101A"
+    }
+   },
+   {
+    "id": "pyjb9qx",
+    "data": {
+     "actualizado": 1795990359448,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 4x2 (83/85%) \n-press de banca spoto 4x3 (82%) \n-sentadilla por delante o Hack 3x8 (RPE 7) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x15\"/15\" \n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 4x3 (65%) \n-Aperturas con mancuernas 3x8 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 5 cm del piso) 3x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "eliminada": true,
+     "titulo": "102A"
+    }
+   },
+   {
+    "id": "pyjb9ru",
+    "data": {
+     "actualizado": 1795990682306,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat\n6 buenos días progresivo \n3 oh squat con disco\n6 sit ups con peso o máquina ghd o de ABS\n\n-sentadilla barra baja con pausa 4x1 (85%)\n-press de banca spoto 3x3 (85%) \n-sentadilla por delante o Hack 3x6 (RPE 8) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x20\"/20\" \n\n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 3x3 (67%) \n-Aperturas con mancuernas 3x6 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs  \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 3 cm del piso) 3x3 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "eliminada": true,
+     "titulo": "103A"
+    }
+   },
+   {
+    "id": "pyjb9sr",
+    "data": {
+     "actualizado": 1795990558709,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n4 deck squat \n8 buenos días progresivo \n4 oh squat con disco \n8 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 3x1 (87%) \n-press de banca spoto 2x3 (87%) \n-sentadilla por delante o Hack 3x6 (RPE 8) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x20\"/20\" \n\n\nDía 2 \nWarm up: \n4 rondas:\n6/6 T push ups (subiendo explosivo)\n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 2x3 (70%) \n-Aperturas con mancuernas 3x6 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 2 cm del piso) 3x2 85% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "eliminada": true,
+     "titulo": "104A"
+    }
+   },
+   {
+    "id": "pyjb9to",
+    "data": {
+     "actualizado": 1795990465011,
+     "detalle": "Día 1\nWarm up: \n2 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso \n\n-sentadilla barra baja con pausa 3x2 (83/85%) \n-press de banca spoto 3x3 (82%) \n-sentadilla por delante o Hack 3x10 (RPE 7) \n-buenos dias pesado 3x10-8-6 \n-plancha copenhague 3x10\"/10\" \n\nDía 2 \nWarm up: \n2 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales\n\n-Press banca agarre cerrado 3x3 (65%) \n-Aperturas con mancuernas 3x10 \n-Tate press 2x15 \n-extensiones de tríceps en polea o con mancuernas 4x10 \n-vuelos posteriores sentado 4x10 \n\nDía 3 \nWarm up: \n2 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conve c/ 2\" pausa en la salida (a 5 cm del piso) 2x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x12 \n-Face pull con banda o polea 3x15 \n-curl de biceps con barra Z 4x12",
+     "eliminada": true,
+     "titulo": "105A"
+    }
+   }
+  ]
+ }
+}
