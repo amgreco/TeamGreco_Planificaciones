@@ -83,6 +83,30 @@ header h1{font-size:26px;line-height:1.15}
 
 /* Tablero */
 #secList{display:flex;flex-direction:column;gap:10px}
+.ins-b{box-shadow:0 -6px 0 0 var(--accent)!important;border-radius:4px}
+.ins-a{box-shadow:0 6px 0 0 var(--accent)!important;border-radius:4px}
+.alcol .colmeta{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.srch{margin:4px 0 12px}
+.srch input{width:100%;max-width:360px;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.catedit{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.catedit input{flex:1 1 120px;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.addcol{flex:0 0 200px;align-self:flex-start;font:inherit;font-weight:600;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.addcol:hover{border-color:var(--accent);color:var(--accent)}
+.catcol .subb{background:var(--bg);border-radius:8px;padding-left:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+.catb,.subb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;background:none;border:0;cursor:pointer;color:var(--fg);padding:6px 4px}
+.catb{font-weight:700;font-size:15px;border-bottom:1px solid var(--line);margin-top:6px}
+.subb{font-weight:600;font-size:13px;color:var(--muted);padding-left:14px}
+.catb .tri,.subb .tri{width:12px;font-size:11px}
+.catb .chip,.subb .chip{margin-left:auto}
+.grp{display:flex;flex-direction:column;gap:8px}
+.grp.over>.catb,.grp.over>.subb{outline:2px dashed var(--accent);outline-offset:-2px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tab{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .tn{font-size:12px;background:var(--soft);border-radius:99px;padding:1px 7px;margin-left:4px;color:var(--fg)}
+.board.one .colm{flex:1 1 auto;width:100%;max-width:560px}
 .boardhead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
 .boardhead h2{font-size:17px}
 .board{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding-bottom:12px}
@@ -212,8 +236,11 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
   </header>
   <div class="pubwarn" id="pubwarn" role="status" hidden><span>Hay cambios sin publicar. Descargá <b>alumnos.json</b> y subilo al repositorio para que los alumnos los vean.</span><button class="btn sm pri" type="button" id="btnExport2">Descargar alumnos.json</button></div>
   <section id="secList" aria-labelledby="tList">
-    <div class="boardhead"><h2 id="tList">Tablero de planificaciones</h2><span class="count" id="cnt"></span></div>
+    <div class="tabs" role="tablist" aria-label="Secciones del coach"><button type="button" role="tab" class="tab" id="tabRepo" aria-selected="false">Repositorio <span class="tn" id="nRepo"></span></button><button type="button" role="tab" class="tab" id="tabAl" aria-selected="true">Alumnos <span class="tn" id="nAl"></span></button></div>
+    <div class="boardhead"><h2 id="tList">Alumnos</h2><span class="count" id="cnt"></span></div>
+    <div class="srch" id="srch"><input type="search" id="qal" placeholder="Buscar alumno por nombre o código…" aria-label="Buscar alumno" autocomplete="off" spellcheck="false"></div>
     <p class="gerr" id="lerr" role="alert"></p>
+    <p class="repohint" id="rhint" hidden>Cada columna es una categoría y las planificaciones se ordenan por número. Tocá una tarjeta para asignarla a uno o varios alumnos, o arrastrala a otra columna o subcategoría para cambiarla de lugar.</p>
     <div class="board" id="board"><div class="empty">Cargando alumnos…</div></div>
   </section>
 </div>
@@ -244,6 +271,9 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     <h3 id="mtit">Nueva planificación</h3>
     <div class="fld" id="preuf" hidden><label for="preuso">Reutilizar una planificación ya cargada</label><select id="preuso"></select></div>
     <div class="fld"><label for="ptit">Título</label><input id="ptit" type="text" maxlength="120" autocomplete="off"></div>
+    <div class="row2"><div class="fld"><label for="pcat">Categoría (opcional)</label><input id="pcat" type="text" list="dlcat" maxlength="40" autocomplete="off"></div>
+    <div class="fld"><label for="psub">Subcategoría (opcional)</label><input id="psub" type="text" list="dlsub" maxlength="40" autocomplete="off"></div></div>
+    <datalist id="dlcat"></datalist><datalist id="dlsub"></datalist>
     <div class="fld"><label for="pdet">Notas (opcional)</label><textarea id="pdet" rows="14" maxlength="8000"></textarea>
       <span class="hint">Pegá acá la planificación. Cada línea que empiece con "-" es un ejercicio y el alumno la ve como un ítem de la lista.</span></div>
     <div class="fld"><label for="pmovb" id="pmovl">Alumnos</label>
@@ -256,7 +286,541 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
 <input type="file" id="fimp" accept=".json,application/json" hidden>
 <div class="toast" id="toast" hidden role="status"></div>
 
-<script type="application/json" id="seed"></script>
+<script type="application/json" id="seed">{
+ "at": 1796040613568,
+ "cols": {
+  "alumnos": [
+   {
+    "id": "2rvrc6lhy04ksencqulq",
+    "data": {
+     "codigo": "342938",
+     "creado": 1795970286989,
+     "nombre": "Andres"
+    }
+   },
+   {
+    "id": "3jcxnf37m1bdv2q9f01c",
+    "data": {
+     "codigo": "461908",
+     "creado": 1795970279259,
+     "nombre": "Sandra"
+    }
+   },
+   {
+    "id": "5h282rkex6my3sxohtfi",
+    "data": {
+     "codigo": "661099",
+     "creado": 1795970218841,
+     "nombre": "Xoa"
+    }
+   },
+   {
+    "id": "byx3mzlqwwmqhfq1abfa",
+    "data": {
+     "codigo": "273491",
+     "creado": 1795367478923,
+     "nombre": "Adrian"
+    }
+   },
+   {
+    "id": "c7gjrvyggesfzwofqdet",
+    "data": {
+     "codigo": "271730",
+     "creado": 1795970275883,
+     "nombre": "Emma"
+    }
+   },
+   {
+    "id": "cn7i07mixm9kllf1m3ct",
+    "data": {
+     "codigo": "160338",
+     "creado": 1795970291399,
+     "nombre": "Ricky"
+    }
+   },
+   {
+    "id": "f3kg163n0lp98sy48yjj",
+    "data": {
+     "codigo": "232550",
+     "creado": 1795970268955,
+     "nombre": "Julia"
+    }
+   },
+   {
+    "id": "hmfp8x9nwu7ci2wxsl4i",
+    "data": {
+     "codigo": "736804",
+     "creado": 1795970272592,
+     "nombre": "Facu"
+    }
+   },
+   {
+    "id": "hojon3xgghbksmneawvn",
+    "data": {
+     "codigo": "444189",
+     "creado": 1795970244452,
+     "nombre": "Lu"
+    }
+   },
+   {
+    "id": "k5t3rzoyh26qi9lc756v",
+    "data": {
+     "codigo": "386105",
+     "creado": 1795970255928,
+     "nombre": "Canta"
+    }
+   },
+   {
+    "id": "m5la1mll5uniixvtinmr",
+    "data": {
+     "codigo": "143945",
+     "creado": 1795970260178,
+     "nombre": "Gas"
+    }
+   },
+   {
+    "id": "u2s1mtxt1etjtyb4ykp5",
+    "data": {
+     "codigo": "374036",
+     "creado": 1795367772828,
+     "nombre": "Flor"
+    }
+   },
+   {
+    "id": "ua1uhp6yizxwcmo4wiap",
+    "data": {
+     "codigo": "702516",
+     "creado": 1795970282783,
+     "nombre": "Ari"
+    }
+   },
+   {
+    "id": "y9eqcyp7khdgvkzvvkpu",
+    "data": {
+     "codigo": "379721",
+     "creado": 1795970264547,
+     "nombre": "Maxi"
+    }
+   }
+  ],
+  "planificaciones": [],
+  "plantillas": [
+   {
+    "id": "p17ysri4",
+    "data": {
+     "actualizado": 1796040496487,
+     "cat": "Inicial1 - 2 meses",
+     "detalle": "Día 1 \n3 rondas\n-superman holds 20\" \n-hollow rocks en colchoneta x15\n-side plank w/rotation x10/10 (disco de 2,5 o mancuerna de 4/5 kg) \n\n1) sentadilla \n2x8 (barra sola)\n1x6 (40%)\n1x4 (50%)\n1x3 (55%)\n1x3 (60%)\n1x3 (65%)\n1x2 (70%)\n1x2 (75%)\n1x2 (80%)\n1x1 (85%)\n1x1 (90%)\n1x1 (95%...1er tiro)\n1x1 (100%...2do tiro)\n1x1 (103/105% lo que dé...) \nPodés fallar dos veces si querés volver a intentar. Asegúrate que te sigan. 🙏💪🏼🥇\n2) ruedita ABD 3x12 \n\nDía 2\n3 rondas \n-Farmer walk 10 pasos KB (21/35kg) \n-Superman holds  x15\" \n\n1)Banco plano idem sentadilla*\n2) plancha con peso 3x1' ( llegar mitad del peso corporal) \n3) pull FACE 3x25 \n\nDía 3\n3 rondas \nsit ups c/peso x20 \nHollow holds x20\" \nespinales alreves x10 \n\n1) despegue idem sentadilla\n2) plancha 3x20\" bien pesado",
+     "orden": -1796040496487,
+     "sub": "",
+     "titulo": "92 - RM"
+    }
+   },
+   {
+    "id": "p375x2u",
+    "data": {
+     "actualizado": 1795990741393,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1 \nWarm up: \n3 rondas \nBuenos dias 8-6-4 subiendo el peso \nSit ups con peso 15 \nO.h. holds 20\" \n\nSentadilla barra alta 3x1 (80%) \nEstocadas con barra 4x6 con el último peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x10-10-8-8 (al ponerse pesado, no extender del todo las rodillas) \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30 \nPlancha con peso 3x1' \n\n\nDía 2 \nWarm up: \n4 rondas \nBird DOGS 8/8\nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio) \n\nLarsen press con pausa 3x1 (80%)\nPress banca con manc. Inclinado 3x8 (poner el banco bien bajito) \nPress militar 2x10 2x8 2x6\nCruces en polea 3x15 aguantar 1\" en la máxima contracción \nVuelos laterales 2x10 2x20 \nFrancés con mancuerna 4x10 \nRUEDITA abd o STRICT T2B 3x12 \n\n\nDía 3 \nWarm up: \n3 rondas\nBuenos días con banda \nPlancha con peso 1' \n\nPeso muerto agarre de snatch 2x1 (77%) si quieren pueden usar straps \nRemo colgado 3x6 pesado \nRemo inclinado con mancuernas ambos brazos 3x10 aguantar 1\" en máxima contracción \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba \nCrunch en polea alta 4x15 pesado",
+     "orden": -1795990317356.25,
+     "sub": "",
+     "titulo": "100"
+    }
+   },
+   {
+    "id": "p375x2v",
+    "data": {
+     "actualizado": 1795990694232,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 3x2 (83/85%) \n-press de banca spoto 3x3 (82%) \n-sentadilla por delante o Hack 3x10 (RPE 7) \n-buenos dias pesado 3x10-8-6 \n-plancha copenhague 3x10\"/10\" \n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales\n\n-Press banca agarre cerrado 3x3 (65%) \n-Aperturas con mancuernas 3x10 \n-Tate press 2x15 \n-extensiones de tríceps en polea o con mancuernas 4x10 \n-vuelos posteriores sentado 4x10 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conve c/ 2\" pausa en la salida (a 5 cm del piso) 2x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x12 \n-Face pull con banda o polea 3x15 \n-curl de biceps con barra Z 4x12",
+     "orden": -1795990318356.25,
+     "sub": "",
+     "titulo": "101"
+    }
+   },
+   {
+    "id": "p375x2w",
+    "data": {
+     "actualizado": 1795990621465,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 4x2 (83/85%) \n-press de banca spoto 4x3 (82%) \n-sentadilla por delante o Hack 3x8 (RPE 7) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x15\"/15\" \n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 4x3 (65%) \n-Aperturas con mancuernas 3x8 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 5 cm del piso) 3x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "orden": -1795990318606.25,
+     "sub": "",
+     "titulo": "102"
+    }
+   },
+   {
+    "id": "p375x2x",
+    "data": {
+     "actualizado": 1795990669496,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat\n6 buenos días progresivo \n3 oh squat con disco\n6 sit ups con peso o máquina ghd o de ABS\n\n-sentadilla barra baja con pausa 4x1 (85%)\n-press de banca spoto 3x3 (85%) \n-sentadilla por delante o Hack 3x6 (RPE 8) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x20\"/20\" \n\n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 3x3 (67%) \n-Aperturas con mancuernas 3x6 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs  \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 3 cm del piso) 3x3 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "orden": -1795990318856.25,
+     "sub": "",
+     "titulo": "103"
+    }
+   },
+   {
+    "id": "p375x2y",
+    "data": {
+     "actualizado": 1795990548047,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n4 rondas\n4 deck squat \n8 buenos días progresivo \n4 oh squat con disco \n8 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 3x1 (87%) \n-press de banca spoto 2x3 (87%) \n-sentadilla por delante o Hack 3x6 (RPE 8) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x20\"/20\" \n\n\nDía 2 \nWarm up: \n4 rondas:\n6/6 T push ups (subiendo explosivo)\n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 2x3 (70%) \n-Aperturas con mancuernas 3x6 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 2 cm del piso) 3x2 85% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "orden": -1795990318918.75,
+     "sub": "",
+     "titulo": "104"
+    }
+   },
+   {
+    "id": "p375x2z",
+    "data": {
+     "actualizado": 1795990503536,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n2 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso \n\n-sentadilla barra baja con pausa 3x2 (83/85%) \n-press de banca spoto 3x3 (82%) \n-sentadilla por delante o Hack 3x10 (RPE 7) \n-buenos dias pesado 3x10-8-6 \n-plancha copenhague 3x10\"/10\" \n\nDía 2 \nWarm up: \n2 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales\n\n-Press banca agarre cerrado 3x3 (65%) \n-Aperturas con mancuernas 3x10 \n-Tate press 2x15 \n-extensiones de tríceps en polea o con mancuernas 4x10 \n-vuelos posteriores sentado 4x10 \n\nDía 3 \nWarm up: \n2 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conve c/ 2\" pausa en la salida (a 5 cm del piso) 2x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x12 \n-Face pull con banda o polea 3x15 \n-curl de biceps con barra Z 4x12",
+     "orden": -1795990318981.25,
+     "sub": "",
+     "titulo": "105"
+    }
+   },
+   {
+    "id": "p375x30",
+    "data": {
+     "actualizado": 1795992434119,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n4 rondas\n4 deck squat \n8 buenos días progresivo \n4 oh squat con disco\n4 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla bbaja c/ pau 1x1 (75%) \n-press de banca spoto 1x2 (80%) \n-sentadilla por delante o Hack 3x6 (RPE 7) \n-buenos dias 3x6 \n-plancha copenhague 3x20\"/20\" \n\n\nDía 2 \nWarm up: \n4 rondas:\n6/6 T push ups (subiendo explosivo) \n1' plancha con peso\n30 nados espinales \n\n-Press de banca ag cerrado 1x2 (70%) \n-Aperturas con mancuernas 3x6 \n-Tate press 2x10 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 2 cm del piso) 2x1 75% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10\n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "orden": -1795990319106.25,
+     "sub": "",
+     "titulo": "106"
+    }
+   },
+   {
+    "id": "p375x31",
+    "data": {
+     "actualizado": 1795992468901,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: 3 rondas.\nPlancha con peso 40 \nABS ruedita x6 \nBuenos días sentado x10 \n\n-Sentadilla barra baja \n1x5 80% aprox. \n2x5 -10% o más \n-press de pecho cerrado con pausa 3x6 75% aprox \n-sentadilla Búlgara con pausa abajo 2x12/12 \n-Curl femoral en máquina o buenos días 3x15 \n-copenhague plank 3x10\"/10\"\n\n\nDía 2 \nWarm up: \n3 rondas.\nSHOULDER tap plank x20 \nBuenos días + fuerza livianito x8 \nSit throw x3/3 \n\n-Press de banca con pausa 3x5 77% \n-Sentadilla por delante 3x6 liviana y técnica \n-press militar con mancuernas 3x8 \n-vuelos anteriores con disco (el agarre como un volante, para no lastimar los hombros) 3x8(3x10 era) \n-plancha lateral elevando la pierna de arriba + monster walks con banda debajo de las rodillas 3x30\"-10/10 \n\nDía 3:\nWarm up: \n4 rondas\nSaltos al cajón x3 \nNados Espinales x12 \nHollow rocks x15\" \n\n-peso muerto conv 2x4 (75%) \n-peso muerto conv en déficit (10cm) 2x4(70%) \n-remo inclinado con manc. banco con el pecho apoyado 4x8 \n-face pull 3x15 \n-rueda abdominal o STRICT T2B 4x12",
+     "orden": -1795990319356.25,
+     "sub": "",
+     "titulo": "107"
+    }
+   },
+   {
+    "id": "p375x32",
+    "data": {
+     "actualizado": 1795992504126,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n3 rondas.\nPlancha con peso 45\" \nABS ruedita x8 \nBuenos días sentado x10\n\n-Sentadilla barra baja \n1x4 83% aprox.(-menos si, más no) \n2x5 -10% o más \n-press de pecho cerrado con pausa 4x6 75% aprox \n-sentadilla Búlgara con pausa abajo 2x12/12 \n-Curl femoral en máquina o buenos días 3x15 \n-copenhague plank 3x10\"/10\" \n\n\nDía 2  \nWarm up: \n3 rondas.\nSHOULDER tap plank x20 \nBuenos días + fuerza livianito x10 \nSit throw x4/4 \n\n-Press de banca con pausa 3x4 80% \n-Sentadilla por delante 3x6 peso con el cual pueda hacer 2 o 3 más, y bien técnica \n-press militar con mancuernas 4x8 \n-vuelos anteriores con disco (el agarre como un volante, para no lastimar los hombros) 4x10 \n-plancha lateral elevando la pierna de arriba + monster walks con banda debajo de las rodillas 3x30\"-10/10 \n\nDía 3:\nWarm up: \n4 rondas\nSaltos al cajón x4 \nNados Espinales x15 \nHollow rocks x20\" \n\n-peso muerto convencional 3x3 (77%) velocidad! Bien explosivo \n-peso muerto convencional en déficit (5 a 10 cm) 2x3(73%) \n-remo inclinado con manc. banco con el pecho apoyado 4x8 \n-face pull 3x15\n-rueda abdominal o STRICT T2B 4x12",
+     "orden": -1795990320356.25,
+     "sub": "",
+     "titulo": "108"
+    }
+   },
+   {
+    "id": "p375x33",
+    "data": {
+     "actualizado": 1795992539779,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n3 rondas.\nPlancha con peso 45\" \nABS ruedita x6 \nBuenos días sentado x10 \n\n-Sentadilla barra baja \n1x4 83% aprox \n2x4 -10% o más \n-press de pecho cerrado con pausa 3x5 77% aprox \n-sentadilla Búlgara con pausa abajo 2x12/12 \n-Curl femoral en máquina o buenos días 3x15 \n-copenhague plank 3x10\"/10\" \n\n\nDía 2 \nWarm up: \n3 rondas\nSHOULDER tap plank x20 \nBuenos días + fuerza livianito x8 \nSit throw x3/3 \n\n-Press de banca c/pausa 3x4 83% \n-Sentadilla por delante 3x6 liviana y técnica \n-press militar con mancuernas 3x8 \n-vuelos anteriores con disco (el agarre como un volante, para no lastimar los hombros) 3x10 \n-plancha lateral elevando la pierna de arriba + monster walks con banda debajo de las rodillas 3x30\"-10/10 \n\nDía 3:\nWarm up: \n4 rondas\nSaltos al cajón x3 \nNados Espinales x12\nHollow rocks x15\" \n\n-peso muerto conv 2x3 (77%) \n-peso muerto conv en déficit (10cm) 2x3(73%) \n-remo inclinado con manc. banco con el pecho apoyado 4x8 \n-face pull 3x15 \n-rueda abdominal o STRICT T2B 4x12",
+     "orden": -1795990321356.25,
+     "sub": "",
+     "titulo": "109"
+    }
+   },
+   {
+    "id": "p375x3r",
+    "data": {
+     "actualizado": 1795992570453,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n3 rondas\nPlancha con peso 45\" \nABS ruedita x6 \nBuenos días sentado x10 \n\n-Sentadilla barra baja \n1x3 85% aprox \n2x3 -10% o más \n-press de pecho cerrado con pausa 3x4 80% aprox \n-sentadilla Búlgara con pausa abajo 3x8/8 \n-Curl femoral en máquina o buenos días 3x15 \n-copenhague plank 3x15\"/15\" \n\n\nDía 2 \nWarm up: \n3 rondas.\nSHOULDER tap plank x20 \nBuenos días + fuerza livianito x8 \nSit throw x3/3 \n\n-Press de banca con pausa 3x3 85%\n-Sentadilla por delante 3x6 liviana y técnica \n-press militar con mancuernas 3x8 \n-vuelos anteriores con disco (el agarre como un volante, para no lastimar los hombros) 3x10 \n-plancha lateral elevando la pierna de arriba + monster walks con banda debajo de las rodillas 3x30\"-10/10\n\nDía 3:\nWarm up: \n4 rondas\nSaltos al cajón x3 \nNados Espinales x12 \nHollow rocks x15\" \n\n-peso muerto convencional 3x2 (82%) \n-peso muerto convencional en déficit (10cm) 2x2(75%) \n-remo inclinado con manc. banco con el pecho apoyado 4x8 \n-face pull 3x15 \n-rueda abdominal o STRICT T2B 4x12",
+     "orden": -1795990322356.25,
+     "sub": "",
+     "titulo": "110"
+    }
+   },
+   {
+    "id": "p375x3s",
+    "data": {
+     "actualizado": 1795992608600,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n3 rondas\nPlancha con peso 45\" \nABS ruedita x8 \nBuenos días sentado x10\n\n-Sentadilla barra baja \n3x3 87% aprox \n1x3 -10% *velocidad al subir \n-press de pecho cerrado con pausa 3x3 85% aprox \n-sentadilla Búlgara con pausa abajo 3x8/8 \n-Curl femoral en máquina o buenos días 3x15 \n-copenhague plank 3x15\"/15\" \n\n\nDía 2 \nWarm up: \n3 rondas.\nSHOULDER tap plank x20 \nBuenos días + fuerza livianito x8 \nSit throw x3/3 \n\n-Press de banca con pausa 2x3 87% \n-Sentadilla por delante 3x6 RPE: 8\n-press militar con mancuernas 3x8 \n-vuelos anteriores con disco (el agarre como un volante, para no lastimar los hombros) 3x10 \n-plancha lateral elevando la pierna de arriba + monster walks con banda debajo de las rodillas 3x30\"-10/10 \n\nDía 3:\nWarm up: \n4 rondas\nSaltos al cajón x3 \nNados Espinales x12 \nHollow rocks x15\"\n\n-peso muerto convencional 4x2 (85%) \n-peso muerto convencional en déficit (10cm) 3x2(77%) \n-remo inclinado con manc. banco con el pecho apoyado 4x8 \n-face pull 3x15 \n-rueda abdominal o STRICT T2B 4x12",
+     "orden": -1795990323356.25,
+     "sub": "",
+     "titulo": "111"
+    }
+   },
+   {
+    "id": "p375x3t",
+    "data": {
+     "actualizado": 1796039271380,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n3 rondas.\nPlancha con peso 45\" \nABS ruedita x8 \nBuenos días sentado x10 \n\n-Sentadilla barra baja \n1x3 87% aprox \n2x3 -10% o más\n-press de pecho cerrado con pausa 3x3 83% aprox \n-sentadilla Búlgara c/pau abajo 3x8/8 \n-Curl femoral en máquina o buenos días 3x15 \n-copenhague plank 3x15\"/15\" \n\n\nDía 2 \nWarm up: \n3 rondas.\nSHOULDER tap plank x20 \nBuenos días + fuerza livianito x8 \nSit throw x3/3 \n\n-Press de banca con pausa 3x2 87% \n-Sentadilla por delante 3x6 liviana y técnica \n-press militar con mancuernas 3x8 \n-vuelos anteriores con disco (el agarre como un volante, para no lastimar los hombros) 3x10 \n-plancha lateral elevando la pierna de arriba + monster walks con banda debajo de las rodillas 3x30\"-10/10 \n\nDía 3:\nWarm up: \n4 rondas\nSaltos al cajón x4 \nNados Espinales x12 \nHollow rocks x15\"\n\n-peso muerto conv 4x1 (85%) \n-peso muerto convencional en déficit (10cm) 3x2(77%) \n-remo inclinado con manc. banco con el pecho apoyado 4x8\n-face pull 3x15 \n-rueda abdominal o STRICT T2B 4x12 \n\nDía 4\nWarm up\n3 rondas\n45\" plancha con peso \n10 buenos días \n\n1) sentadilla de competición \n1x1 90% \n\n2) banco plano de competición\n1x1 90%",
+     "orden": -1795992627396.75,
+     "sub": "",
+     "titulo": "112"
+    }
+   },
+   {
+    "id": "p375x3u",
+    "data": {
+     "actualizado": 1796039465310,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n3 rondas.\nPlancha con peso 45\" \nABS ruedita x8 \nBuenos días sentado x10\n\n-Sentadilla barra baja \n1x2 90% aprox \n-press de pecho plano con pausa 2x4 80% aprox \n-copenhague plank 3x15\"/15\" \n\n\nDía 2 \nWarm up: \n4 rondas\nSaltos al cajón x4 \nNados Espinales x12\nHollow rocks x15\" \n\n-peso muerto conv 1x2 (85%) \n-face pull 4x20 \n-rueda abdominal o STRICT T2B 4x12 \n\n\nDía 3\nWarm up: \n3 rondas.\nSHOULDER tap plank x20 \nBuenos días + fuerza livianito x8 \nSit throw x3/3 \n\n-Press de banca c/pausa 2x1 90% \n-Sentadilla por delante 3x6 liviana y técnica \n-plancha lateral elevando la pierna de arriba + monster walks con banda debajo de las rodillas 3x30\"-10/10 \n\n\nDía 4\nWarm up\n3 rondas\n45\" plancha con peso\n10 buenos días sentado \n\n- Deadlift 1x1 90%",
+     "orden": -1796039465310,
+     "sub": "",
+     "titulo": "113"
+    }
+   },
+   {
+    "id": "p375x3v",
+    "data": {
+     "actualizado": 1796039492615,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1\nWarm up: \n3 rondas.\nPlancha con peso 45\"\nABS ruedita x8 \nBuenos días sentado x10 \n\n-Sentadilla barra baja \n2x1 93/95% aprox. \n-press de pecho plano con pausa 1x1 93/95% \n-peso muerto conv 1x1 (95%) \n\nDía 2. Descarga \nWarm up: \n4 rondas\nSaltos al cajón x4 \nNados Espinales x12\nHollow rocks x15\" \n\n-Sentadilla barra baja \n2x3 75% aprox \n-press de pecho plano c/pau 2x3 75% \n-peso muerto conv 1x3 75%",
+     "orden": -1796039492615,
+     "sub": "",
+     "titulo": "114"
+    }
+   },
+   {
+    "id": "p3hmtj",
+    "data": {
+     "actualizado": 1796039807161,
+     "detalle": "qwe",
+     "eliminada": true,
+     "titulo": "11"
+    }
+   },
+   {
+    "id": "p3hn01",
+    "data": {
+     "actualizado": 1796040506331,
+     "cat": "Inicial1 - 2 meses",
+     "detalle": "Dia 1\n4 rondas\n-superman holds en 20\"\n-hollow rocks en colchoneta x12 \n-side plank w/rotation x10/10 (disco de 2,5 o mancuerna de 4/5 kg) \n\n1) sentadilla 3x4 (83%) \n2) press banca con pausa 5x4 (83%) \n3) sentadilla bulgara (carga contra lateral y tempo 300*) 4x8 \n4) pecho plano 1 brazo con mancuerna en banco 4x10 \n5) ruedita ABD 4x12 \n6) pull face sentado 4x15 \n\n\nDia 2\n3 rondas\n-Farmer walk 20 pasos KB (21/35kg) \n-Buenos dias con Banda x12 \n1) Deadlift 3x4 (83%) \n2) RUMANO unilateral landmine 3x6 \n3) remo sentado en polea a 1 brazo 4x12-10-8-8 \n4) tiron polea agarre neutro 4x12-10-8-8 \n5) biceps con mancuernas alterno con rotacion 4x8/8\n6) plancha con peso 4x1' ( llegar mitad del peso corporal) \n\n\nDi­a 3\n4 rondas\nsit ups x20 \nHollow holds  x20\" \nespinales alreves x12 \n\n1) sentadilla 3x2 (75%)\n2) press de banca con pausa 1x3 (87%) 2x4 (75%) \n3) fondos sin peso 4x8 tempo\n4) vuelos lat mancuerna 2x20\n5) facePULL 1 brazo polea 4x10/10 \n6) plancha 1' con peso x3",
+     "orden": -1796040069191,
+     "sub": "",
+     "titulo": "84"
+    }
+   },
+   {
+    "id": "p3hn02",
+    "data": {
+     "actualizado": 1796040187659,
+     "cat": "Inicial1 - 2 meses",
+     "detalle": "Dia 1\n4 rondas\n-superman holds 20\" \n-hollow rocks en colchoneta x12\n-side plank w/rotation x10/10 (disco de 2,5 o mancuerna de 4/5 kg) \n\n1) sentadilla 3x3 (85%) \n2) press banca c pausa 5x3 (85%) \n3) sentadilla bulgara (carga contra lateral y tempo 300*) 4x8 \n4) pecho plano 1 brazo con mancuerna en banco 4x8 \n5) ruedita ABD 5x10 \n6) pull face sentado 4x18\n\nDia 2\n3 rondas\n-Farmer walk 20 pasos KB (21/35kg) \n-Buenos dias con Banda x12 \n\n1) Deadlift 3x3 (85%) \n2) RUMANO unilateral landmine 3x6 \n3) remo sentado en polea a 1 brazo 4x12-10-8-8 \n4) tiron polea agarre neutro 4x12-10-8-8 \n5) biceps con mancuernas alterno con rotacion 4x8/8 \n6) plancha con peso 4x1' (llegar mitad del peso corporal) \n\nDía 3\n4 rondas \nsit ups x20 \nHollow holds x20\" \nespinales alreves x12 \n\n1) sentadilla 3x1 (80%) \n2) press de banca con pausa 1x2 (90%) 2x3 (80%) \n3) fondos sin peso 4x8 tempo \n4) vuelos laterales con mancuerna 2x20 \n5) face PULL 1 brazo polea 4x10/10 \n6) plancha 1' con peso x3",
+     "orden": -1796040187659,
+     "sub": "",
+     "titulo": "85"
+    }
+   },
+   {
+    "id": "p3hn03",
+    "data": {
+     "actualizado": 1796040239128,
+     "cat": "Inicial1 - 2 meses",
+     "detalle": "Día 1 \n4 rondas\n-superman holds 30\" \n-hollow rocks en colchoneta x15 \n-side plank w/rotation x15/15 (disco de 2,5 o mancuerna de 4/5 kg)\n\n1) sentadilla 3x2 (87%) \n2) press banca con pausa 5x2 (87%) \n3) sentadilla bulgara (carga contra lateral y tempo 300*) 4x8 \n4) pecho plano 1 brazo con mancuerna en banco 4x8 \n5) ruedita ABD 5x10 \n6) pull face sentado 4x18 \n\nDía 2 \n3 rondas \n-Farmer walk 20 pasos KB (21/35kg) \n-Buenos días con. Banda x12 \n\n1) Deadlift 3x2 (87%) \n2) RUMANO unilateral landmine 3x6 \n3) remo sentado en polea a 1 brazo 4x12-10-8-6 \n4) tirón polea agarre neutro 4x12-10-8-6 \n5) bíceps con mancuernas alterno con rotación 4x8/8 \n6) plancha con peso 4x1' ( llegar mitad del peso corporal)\n\nDía 3\n4 rondas \nsit ups x20 \nHollow holds x20\" \nespinales alreves x12 \n\n1) sentadilla 3x1 (80%) \n2) press de banca con pausa 1x2 (90%) 2x3 (80%) \n3) fondos sin peso 4x8 tempo \n4) vuelos laterales con mancuerna 2x20 \n5) face PULL 1 brazo polea 4x10/10 \n6) plancha 1' con peso x3",
+     "orden": -1796040239128,
+     "sub": "",
+     "titulo": "86"
+    }
+   },
+   {
+    "id": "p3hn04",
+    "data": {
+     "actualizado": 1796040281867,
+     "cat": "Inicial1 - 2 meses",
+     "detalle": "Día 1 \n4 rondas\n-superman holds 35\" \n-hollow rocks en colchoneta x15 \n-side plank w/rotation x15/15 (disco de 2,5 o mancuerna de 4/5 kg) \n\n1) sentadilla 3x1 (90%) \n2) press banca con pausa 5x1 (90%) \n3) sentadilla bulgara (carga contra lateral y tempo 6\"x1\"*) 4x6 \n4) pecho plano 1 brazo con mancuerna en banco 4x8 \n5) ruedita ABD  o STRICT T2B 5x8/10 \n6) pull face sentado 4x20 \n\nDía 2 \n3 rondas \n-Farmer walk 20 pasos KB (21/35kg) \n-Buenos días con. Banda x12 \n\n1) Deadlift 3x1 (90%) \n2) RUMANO unilateral landmine 3x6 \n3) remo sentado  o en banco en polea a 1 brazo 4x12-10-8-6 \n4) pull ups estrictos con agarre supino 4x6 con peso \n5) bíceps con mancuernas alterno con rotación 4x8/8 \n6) plancha con peso 4x1' ( llegar mitad del peso corporal) \n\nDía 3\n4 rondas \nsit ups x20 \nHollow holds x20\" \nespinales alreves x12 \n\n1) sentadilla con pausa  2x1 (80%) \n2) press de banca con pausa 1x1 (93%) 2x2 (83%) \n3) fondos sin peso 4x8 tempo 6\"x 1\" \n4) vuelos laterales con mancuerna 2x20 \n5) face PULL 1 brazo en polea 4x10 \n6) plancha 1' con peso x3",
+     "orden": -1796040281867,
+     "sub": "",
+     "titulo": "87"
+    }
+   },
+   {
+    "id": "p3hn05",
+    "data": {
+     "actualizado": 1796040322156,
+     "cat": "Inicial1 - 2 meses",
+     "detalle": "Día 1 \n4 rondas\n-superman holds 30\" \n-hollow rocks en colchoneta x15 \n-side plank w/rotation x15/15 (disco de 2,5 o mancuerna de 4/5 kg) \n\n1) sentadilla 2x1 (93%) \n2) press banca con pausa 3x1 (95%) \n3) sentadilla bulgara (carga contra lateral y tempo 300*) 4x6/6 \n4) pecho plano 1 brazo con mancuerna en banco 4x8/8 \n5) ruedita ABD 5x12 \n6) pull face sentado 4x20 \n\nDía 2 \n3 rondas \n-Farmer walk 20 pasos con KB (21/35kg) \n-Buenos días con. Banda x12 \n\n1) Deadlift 2x1 (93%) \n2) RUMANO unilateral landmine 3x6 \n3) remo 1 brazo 4x12-10-8-6 \n4) dominadas 4x12-10-8-6 \n5) bíceps con mancuernas alterno con rotación 4x8/8 \n6) plancha con peso 4x1' ( llegar mitad del peso corporal) \n\nDía 3\n4 rondas \nsit ups x20 \nHollow holds x20\" \nespinales alreves x12 \n\n1) sentadilla con pausa 2x1 (85%) tratando de hacer todas con pausa \n2) press de banca con pausa 1x1 (95%) 2x2 (85%) \n3) fondos sin peso 4x8 tempo \n4) vuelos laterales mancuerna 2x20 \n5) face PULL 1 brazo polea 4x10/10 \n6) plancha 1' con peso x3",
+     "orden": -1796040322156,
+     "sub": "",
+     "titulo": "88"
+    }
+   },
+   {
+    "id": "p3hn06",
+    "data": {
+     "actualizado": 1796040361150,
+     "cat": "Inicial1 - 2 meses",
+     "detalle": "Día 1 \n4 rondas\n-superman holds 30\"\n-hollow rocks en colchoneta x15\n-side plank w/rotation x15/15 (disco de 2,5 o mancuerna de 4/5 kg) \n\n1) sentadilla 2x1 (93/95%) \n2) press banca c/pau 4x1 (93/95%) \n3) ruedita ABD 3x12 \n4)  pull face sentado 3x25 \n\nDía 2 \n3 rondas \n-Farmer walk 20 pasos KB (21/35kg) \n-Buenos días con. Banda x12 \n\n1) Deadlift 2x1 (93/95%) \n3) dominadas 4x12-10-8-6 \n4) plancha con peso 3x1' ( llegar mitad del peso corporal) \n\nDía 3\n4 rondas \nsit ups x20\nHollow holds en ghd x20\" \nespinales alreves x12 \n\n1) sentadilla con pausa 2x1 (85%)\n2) press de banca con pausa 1x1 (95/97%) 1x2 (87%) \n3) fondos sin peso 1x6 tempo: bajar en 5\" subir en 1\" \n4) plancha  6x20\" bien pesado",
+     "orden": -1796040361150,
+     "sub": "",
+     "titulo": "89"
+    }
+   },
+   {
+    "id": "p3hn0u",
+    "data": {
+     "actualizado": 1796040400863,
+     "cat": "Inicial1 - 2 meses",
+     "detalle": "Día 1 \n4 rondas\n-superman holds 30\" \n-hollow rocks en colchoneta x15\n-side plank w/rotation x15/15 (disco de 2,5 o mancuerna de 4/5 kg) \n\n1) sentadilla 1x1 (95/97%) \n2) press banca /pausa 2x1 (95/97%) \n3) ruedita ABD 3x12 \n4) pull face sentado 3x25 \n\nDía 2 \n3 rondas \n-Farmer walk 20 pasos  KB (21/35kg) \n-Buenos días con. Banda x12 \n\n1) Deadlift 1x1 (95/97%) \n2) plancha con peso 3x1' ( llegar mitad del peso corporal) \n\nDía 3\n4 rondas \nsit ups x20 \nHollow holds  x20\" \nespinales alreves X12 \n\n1) sentadilla con pausa 1x1 (90%) \n2) press de banca con pausa 1x1 (97/100%) 1x1 (90%) \n3) fondos sin peso 1x6 tempo: bajar en 5\" subir en 1\" \n4) plancha 6x20\" bien pesado",
+     "orden": -1796040400863,
+     "sub": "",
+     "titulo": "90"
+    }
+   },
+   {
+    "id": "p3hn0x",
+    "data": {
+     "actualizado": 1796039530081,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1 \n3 rondas \nBuenos dias 10-8-6 subiendo el peso\nSit ups con peso 10 \n\nSentadilla barra alta 3x8 (57%) \nEstocadas con barra 4x15-12-10-8 subiendo el peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x15-12-10-8 \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30 \n\nDía 2 \n4 rondas \nBird DOGS 8/8 \nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio) \n\nLarsen press con pausa 3x8 (57%) \nPress banca con manc. Inclinado 3x8 (poner el banco bien bajito) \nPress militar 2x12 2x8 \nCruces en polea 3x15 aguantar 1\" en la máxima contracción \nVuelos laterales 2x10 2x20 \nFrancés con mancuerna 4x10 \n\nDía 3 \n3 rondas\nBuenos días con banda 12 \nPlancha con peso 1' \n\nPeso muerto ag de snatch 3x8 (50%) \nRemo colgado 3x8 pesado \nRemo inclinado con mancuernas ambos brazos 3x12 aguantar 1\" en máxima contracción \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba \nCrunch en polea alta 4x15 pesado",
+     "orden": -1796039530081,
+     "sub": "",
+     "titulo": "93"
+    }
+   },
+   {
+    "id": "p3hn0y",
+    "data": {
+     "actualizado": 1796039547050,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1 \n3 rondas \nBuenos dias 10-8-6-6 subiendo el peso\nSit ups con peso 10 \n\nSentadilla barra alta 3x6 (60%) \nEstocadas con barra 4x12-12-8-8 subiendo el peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x15-12-10-8 \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30 \n\nDía 2 \n4 rondas \nBird DOGS 8/8 \nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio) \n\nLarsen press con pausa 3x6 (60%) \nPress banca con manc. Inclinado 3x8 (pone el banco bien bajito) \nPress militar 2x10 2x8 2x6 \nCruces en polea 3x15 aguantar 1\" en la máxima contracción \nVuelos laterales 2x10 2x20\nFrancés con mancuerna 4x10 \n\nDía 3 \n3 rondas\nBuenos días con banda \nPlancha con peso 1' \n\nPeso muerto ag de snatch 3x6 (53%) \nRemo colgado 3x6 pesado\nRemo inclinado con mancuernas ambos brazos 3x10 aguantar 1\" en máxima contracción \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba \nCrunch en polea alta 4x15 pesado",
+     "orden": -1796039547050,
+     "sub": "",
+     "titulo": "94"
+    }
+   },
+   {
+    "id": "p3hn0z",
+    "data": {
+     "actualizado": 1796039559784,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1 \n3 rondas \nBuenos dias 10-8-6-6 subiendo el peso\nSit ups con peso 10 \n\nSentadilla barra alta 3x5 (63%) \nEstocadas con barra 4x12-12-8-8 subiendo el peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x15-12-10-8 \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30\n\nDía 2 \n4 rondas \nBird DOGS 8/8 \nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio) \n\nLarsen press con pausa 3x5 (63%)\nPress banca con manc. Inclinado 3x8 (pone el banco bien bajito) \nPress militar 2x10 2x8 2x6 \nCruces en polea 3x15 aguantar 1\" en la máxima contracción\nVuelos laterales 2x10 2x20 \nFrancés con mancuerna 4x10 \n\nDía 3 \n3 rondas\nBuenos días con banda 12\nPlancha con peso 1' \n\nPeso muerto agarre de snatch 3x4 (55%) \nRemo colgado 3x6 pesado \nRemo inclinado con mancuernas ambos brazos 3x10 aguantar 1\" en máxima contracción \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba  \nCrunch en polea alta 4x15 pesado",
+     "orden": -1796039559784,
+     "sub": "",
+     "titulo": "95"
+    }
+   },
+   {
+    "id": "p3hn10",
+    "data": {
+     "actualizado": 1796039570162,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1 \n3 rondas \nBuenos dias 8-6-6 subiendo el peso \nSit ups con peso 10 \n\nSentadilla barra alta 3x4 (65%) \nEstocadas con barra 4x8-8-6-6 subiendo el peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x12-10-8-8 (al ponerse pesado, no extender deltodo las rodillas) \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30 \n\nDía 2 \n4 rondas \nBird DOGS 8/8 \nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio)\n\nLarsen press con pausa 3x4 (65%) \nPress banca con manc. Inclinado 3x8 (poner el banco bien bajito) \nPress militar 2x10 2x8 2x6 \nCruces en polea 3x15 aguantar 1\" en la máxima contracción \nVuelos laterales 2x10 2x20 \nFrancés con mancuerna 4x10 \n\nDía 3 \n3 rondas\nBuenos días con banda 12 \nPlancha con peso 1' \n\nPeso muerto agarre de snatch 3x3 (60%) si quieren pueden usar straps \nRemo colgado 3x6 pesado \nRemo inclinado con mancuernas ambos brazos 3x10 aguantar 1\" en máxima contracción  \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba  \nCrunch en polea alta 4x15 pesado",
+     "orden": -1796039570162,
+     "sub": "",
+     "titulo": "96"
+    }
+   },
+   {
+    "id": "p3hn11",
+    "data": {
+     "actualizado": 1796039583569,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1 \n3 rondas \nBuenos dias 8-6-6 subiendo el peso \nSit ups con peso 10 \n\nSentadilla barra alta 3x3 (70%) \nEstocadas con barra 4x8-8-6-6 subiendo el peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x12-10-8-8 (al ponerse pesado, no extender deltodo las rodillas) \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30 \n\nDía 2 \n4 rondas \nBird DOGS 8/8\nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio) \n\nLarsen press con pausa 3x3 (70%) \nPress banca con manc. Inclinado 3x8 (poner el banco bien bajito) \nPress militar 2x10 2x8 2x6  \nCruces en polea 3x15 aguantar 1\" en la máxima contracción \nVuelos laterales 2x10 2x20 \nFrancés con mancuerna 4x10 \n\nDía 3 \n3 rondas\nBuenos días con banda \nPlancha con peso 1' \n\nPeso muerto ag de snatch 4x2 (65%) quieren pueden usar straps \nRemo colgado 3x6 pesado \nRemo inclinado con mancuernas ambos brazos 3x10 aguantar 1\" en máxima contracción \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba \nCrunch en polea alta 4x15 pesado",
+     "orden": -1796039583569,
+     "sub": "",
+     "titulo": "97"
+    }
+   },
+   {
+    "id": "p3hn12",
+    "data": {
+     "actualizado": 1796039624875,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1 \n3 rondas \nBuenos dias 8-6-6 subiendo el peso \nSit ups con peso 15 \n\nSentadilla barra alta 3x3 (75%) \nEstocadas con barra 4x8-8-6-6 subiendo el peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x12-10-8-8 (al ponerse pesado, no extender del todo las rodillas) \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30 \n\nDía 2 \n4 rondas \nBird DOGS 8/8 \nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio) \n\nLarsen press con pausa 3x3 (75%) \nPress banca con manc. Inclinado 3x8 (poner el banco bien bajito)\nPress militar 2x10 2x8 2x6 \nCruces en polea 3x15 aguantar 1\" en la máxima contracción \nVuelos laterales 2x10 2x20 \nFrancés con mancuerna 4x10 \n\nDía 3 \n3 rondas\nBuenos días con banda 12 \nPlancha con peso 1' \n\nPeso muerto agarre de snatch 4x1 (70%) si quieren pueden usar straps\nRemo colgado 3x6 pesado \nRemo inclinado con mancuernas ambos brazos 3x10 aguantar 1\" en máxima contracción \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba \nCrunch en polea alta 4x15 pesado",
+     "orden": -1796039624875,
+     "sub": "",
+     "titulo": "98"
+    }
+   },
+   {
+    "id": "p3hn13",
+    "data": {
+     "actualizado": 1796039645482,
+     "cat": "Inicial2 - Reg23 - 6meses",
+     "detalle": "Día 1 \n3 rondas \nBuenos dias 8-6-4 subiendo el peso \nSit ups con peso 15 \nO.h. holds 20\" \n\nSentadilla barra alta 3x2 (77%) \nEstocadas con barra 4x6 con el último peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x10-10-8-8 (al ponerse pesado, no extender del todo las rodillas) \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30 \nPlancha con peso 3x1' \n\n\nDía 2 \n4 rondas \nBird DOGS 8/8 \nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio) \n\nLarsen press con pausa 3x2 (77%) \nPress banca con manc. Inclinado 3x8 (poner el banco bien bajito) \nPress militar 2x10 2x8 2x6\nCruces en polea 3x15 aguantar 1\" en la máxima contracción \nVuelos laterales 2x10 2x20 \nFrancés con mancuerna 4x10 \nRUEDITA abd o STRICT T2B 3x12 \n\n\nDía 3 \n3 rondas\nBuenos días con banda \nPlancha con peso 1' \n\nPeso muerto agarre de snatch 3x1 (75%) si quieren pueden usar straps \nRemo colgado 3x6 pesado \nRemo inclinado con mancuernas ambos brazos 3x10 aguantar 1\" en máxima contracción \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba \nCrunch en polea alta 4x15 pesado",
+     "orden": -1796039645482,
+     "sub": "",
+     "titulo": "99"
+    }
+   },
+   {
+    "id": "pa5xseu",
+    "data": {
+     "actualizado": 1796040447560,
+     "cat": "Inicial1 - 2 meses",
+     "detalle": "Día 1 \n3 rondas\n-superman holds 30\" \n-hollow rocks en colchoneta x15 \n-side plank w/rotation x15/15 (disco de 2,5 o mancuerna de 4/5 kg) \n\n1) sentadilla 1x1 (93%) 2x3 (80%)\n2) press banca con pausa 1x1 (93%) 3x3 (83%) \n3) ruedita ABD 3x12\n4)  pull face sentado 3x25\n\nDía 2 \n3 rondas \n-Farmer walk 20 pasos KB (21/35kg) \n-Buenos días con. Banda x12 \n\n1) Deadlift 1x1 (93%) 2x2 (80%) \n2) plancha con peso 3x1' ( llegar mitad del peso corporal) \n\nDía 3\n4 rondas \nsit ups x20 \nHollow holds x20\" \nespinales alreves x12 \n\n1) sentadilla con pausa 1x1 (85%)* \n2) press de banca c/pau 1x1 (85%)* \n3) despegue 1x1 (85%)* \n*Concentrarse en técnica y velocidad\n4) plancha 4x20\" bien pesado",
+     "orden": -1796040447560,
+     "sub": "",
+     "titulo": "91 - Descarga"
+    }
+   },
+   {
+    "id": "pua444y",
+    "data": {
+     "actualizado": 1796040522718,
+     "detalle": "Día 1 \n3 rondas\n-superman holds 20\" \n-hollow rocks en colchoneta x15\n-side plank w/rotation x10/10 (disco de 2,5 o mancuerna de 4/5 kg) \n\n1) sentadilla \n2x8 (barra sola)\n1x6 (40%)\n1x4 (50%)\n1x3 (55%)\n1x3 (60%)\n1x3 (65%)\n1x2 (70%)\n1x2 (75%)\n1x2 (80%)\n1x1 (85%)\n1x1 (90%)\n1x1 (95%...1er tiro)\n1x1 (100%...2do tiro)\n1x1 (103/105% lo que dé...) \nPodés fallar dos veces si querés volver a intentar. Asegúrate que te sigan. 🙏💪🏼🥇\n2) ruedita ABD 3x12 \n\nDía 2\n3 rondas \n-Farmer walk 10 pasos KB (21/35kg) \n-Superman holds  x15\" \n\n1)Banco plano idem sentadilla*\n2) plancha con peso 3x1' ( llegar mitad del peso corporal) \n3) pull FACE 3x25 \n\nDía 3\n3 rondas \nsit ups c/peso x20 \nHollow holds x20\" \nespinales alreves x10 \n\n1) despegue idem sentadilla\n2) plancha 3x20\" bien pesado",
+     "eliminada": true,
+     "titulo": "92 - RM6"
+    }
+   },
+   {
+    "id": "pyjb9p3",
+    "data": {
+     "actualizado": 1795990747033,
+     "detalle": "Día 1 \nWarm up: \n3 rondas \nBuenos dias 8-6-4 subiendo el peso \nSit ups con peso 15 \nO.h. holds 20\" \n\nSentadilla barra alta 3x1 (80%) \nEstocadas con barra 4x6 con el último peso \nCurl femoral (subí c/2 piernas y baja con 1) 3x8/8 \nPrensa 4x10-10-8-8 (al ponerse pesado, no extender del todo las rodillas) \nExtensión de cuádriceps en camilla 2x15- 2x20 aguanta 1\" en extensión \nGemelo en multipower de pie 4x30 \nPlancha con peso 3x1' \n\n\nDía 2 \nWarm up: \n4 rondas \nBird DOGS 8/8\nDead Bugs 8/8 \nBuenos días sentado x 10 (concéntrate en que se estire el isquio) \n\nLarsen press con pausa 3x1 (80%)\nPress banca con manc. Inclinado 3x8 (poner el banco bien bajito) \nPress militar 2x10 2x8 2x6\nCruces en polea 3x15 aguantar 1\" en la máxima contracción \nVuelos laterales 2x10 2x20 \nFrancés con mancuerna 4x10 \nRUEDITA abd o STRICT T2B 3x12 \n\n\nDía 3 \nWarm up: \n3 rondas\nBuenos días con banda \nPlancha con peso 1' \n\nPeso muerto agarre de snatch 2x1 (77%) si quieren pueden usar straps \nRemo colgado 3x6 pesado \nRemo inclinado con mancuernas ambos brazos 3x10 aguantar 1\" en máxima contracción \nRemo a 1 brazo en polea 3x15 \nRemo al mentón con barra 3x20 \nCurl de biceps banco Scott 4x12 pesado aguantar 1\" arriba \nCrunch en polea alta 4x15 pesado",
+     "eliminada": true,
+     "titulo": "100A"
+    }
+   },
+   {
+    "id": "pyjb9q0",
+    "data": {
+     "actualizado": 1795990699303,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 3x2 (83/85%) \n-press de banca spoto 3x3 (82%) \n-sentadilla por delante o Hack 3x10 (RPE 7) \n-buenos dias pesado 3x10-8-6 \n-plancha copenhague 3x10\"/10\" \n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales\n\n-Press banca agarre cerrado 3x3 (65%) \n-Aperturas con mancuernas 3x10 \n-Tate press 2x15 \n-extensiones de tríceps en polea o con mancuernas 4x10 \n-vuelos posteriores sentado 4x10 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conve c/ 2\" pausa en la salida (a 5 cm del piso) 2x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x12 \n-Face pull con banda o polea 3x15 \n-curl de biceps con barra Z 4x12",
+     "eliminada": true,
+     "titulo": "101A"
+    }
+   },
+   {
+    "id": "pyjb9qx",
+    "data": {
+     "actualizado": 1795990359448,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 4x2 (83/85%) \n-press de banca spoto 4x3 (82%) \n-sentadilla por delante o Hack 3x8 (RPE 7) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x15\"/15\" \n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 4x3 (65%) \n-Aperturas con mancuernas 3x8 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 5 cm del piso) 3x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "eliminada": true,
+     "titulo": "102A"
+    }
+   },
+   {
+    "id": "pyjb9ru",
+    "data": {
+     "actualizado": 1795990682306,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n3 deck squat\n6 buenos días progresivo \n3 oh squat con disco\n6 sit ups con peso o máquina ghd o de ABS\n\n-sentadilla barra baja con pausa 4x1 (85%)\n-press de banca spoto 3x3 (85%) \n-sentadilla por delante o Hack 3x6 (RPE 8) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x20\"/20\" \n\n\nDía 2 \nWarm up: \n4 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 3x3 (67%) \n-Aperturas con mancuernas 3x6 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs  \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 3 cm del piso) 3x3 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "eliminada": true,
+     "titulo": "103A"
+    }
+   },
+   {
+    "id": "pyjb9sr",
+    "data": {
+     "actualizado": 1795990558709,
+     "detalle": "Día 1\nWarm up: \n4 rondas\n4 deck squat \n8 buenos días progresivo \n4 oh squat con disco \n8 sit ups con peso o máquina ghd o de ABS \n\n-sentadilla barra baja con pausa 3x1 (87%) \n-press de banca spoto 2x3 (87%) \n-sentadilla por delante o Hack 3x6 (RPE 8) \n-buenos dias pesado 3x8-6-6 \n-plancha copenhague 3x20\"/20\" \n\n\nDía 2 \nWarm up: \n4 rondas:\n6/6 T push ups (subiendo explosivo)\n1' plancha con peso \n30 nados espinales \n\n-Press de banca ag cerrado 2x3 (70%) \n-Aperturas con mancuernas 3x6 \n-Tate press 2x12 \n-extensiones de tríceps en polea o con mancuernas 4x8 \n-vuelos posteriores sentado 4x8 \n\nDía 3 \nWarm up\n3 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conv con 2\" pausa en la salida (a 2 cm del piso) 3x2 85% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x10 \n-Face pull con banda o polea 3x12 \n-curl de biceps con barra Z 4x10",
+     "eliminada": true,
+     "titulo": "104A"
+    }
+   },
+   {
+    "id": "pyjb9to",
+    "data": {
+     "actualizado": 1795990465011,
+     "detalle": "Día 1\nWarm up: \n2 rondas\n3 deck squat \n6 buenos días progresivo \n3 oh squat con disco \n6 sit ups con peso \n\n-sentadilla barra baja con pausa 3x2 (83/85%) \n-press de banca spoto 3x3 (82%) \n-sentadilla por delante o Hack 3x10 (RPE 7) \n-buenos dias pesado 3x10-8-6 \n-plancha copenhague 3x10\"/10\" \n\nDía 2 \nWarm up: \n2 rondas:\n5/5 T push ups (subiendo explosivo) \n1' plancha con peso \n30 nados espinales\n\n-Press banca agarre cerrado 3x3 (65%) \n-Aperturas con mancuernas 3x10 \n-Tate press 2x15 \n-extensiones de tríceps en polea o con mancuernas 4x10 \n-vuelos posteriores sentado 4x10 \n\nDía 3 \nWarm up: \n2 rondas:\n3/3 buenos días 1 pierna con KB o db \n10/10 dead Bugs \n20 frog pumps con db \n\n-peso muerto conve c/ 2\" pausa en la salida (a 5 cm del piso) 2x2 82% \n-remo pendlay 3x8 \n-remo en polea horizontal 3x12 \n-Face pull con banda o polea 3x15 \n-curl de biceps con barra Z 4x12",
+     "eliminada": true,
+     "titulo": "105A"
+    }
+   }
+  ]
+ }
+}</script>
 <script>
 (function(){
   var COACH_PW = 'u534457';
@@ -327,9 +891,13 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
   });
 
   /* ---------- Coach: datos ---------- */
-  function showTab(){ renderBoard(); }
+  var tab = 'alumnos';
+  function showTab(t){ tab = (t==='repo') ? 'repo' : 'alumnos'; renderBoard(); }
+  $('#qal').addEventListener('input', function(){ renderBoard(); });
+  $('#tabRepo').addEventListener('click', function(){ showTab('repo'); });
+  $('#tabAl').addEventListener('click', function(){ showTab('alumnos'); });
   function enterCoach(){
-    showTab('list');
+    tab = 'alumnos';
     store('rol','coach'); $('#gate').hidden = true; $('#appAlumno').hidden = true; $('#appCoach').hidden = false;
     startData();
   }
@@ -345,7 +913,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
       renderBoard();
     }, function(){ err('#lerr','No se pudieron leer las planificaciones.'); });
     unsubT = db.collection('plantillas').onSnapshot(function(snap){
-      plantillas = snap.docs.map(function(d){ var v=d.data()||{}; return {id:d.id, titulo:v.titulo||'', detalle:v.detalle||'', actualizado:Number(v.actualizado)||0, orden:(typeof v.orden==='number' ? v.orden : null), eliminada:!!v.eliminada}; });
+      plantillas = snap.docs.map(function(d){ var v=d.data()||{}; return {id:d.id, titulo:v.titulo||'', detalle:v.detalle||'', actualizado:Number(v.actualizado)||0, orden:(typeof v.orden==='number' ? v.orden : null), eliminada:!!v.eliminada, cat:v.cat||'', sub:v.sub||''}; });
       renderBoard();
     }, function(){ err('#lerr','No se pudieron leer las planificaciones guardadas para reutilizar.'); });
   }
@@ -356,57 +924,127 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
 
   /* ---------- Tablero ---------- */
   function renderBoard(){
-    var board = $('#board'), sl = board.scrollLeft;
-    board.textContent = '';
-    $('#cnt').textContent = alumnos.length ? alumnos.length + (alumnos.length===1?' alumno':' alumnos') + ' · ' + planes.length + (planes.length===1?' planificación':' planificaciones') : '';
-    board.appendChild(buildRepo());
-    if (!alumnos.length){ board.appendChild(el('div','empty','Todavía no hay alumnos. Creá el primero con "+ Nuevo alumno".')); board.scrollLeft = sl; return; }
-    alumnos.forEach(function(a){ board.appendChild(buildCol(a)); });
+    var board = $('#board'), sl = board.scrollLeft, rep = tab==='repo';
+    board.textContent = ''; board.classList.remove('one');
+    $('#tabRepo').setAttribute('aria-selected', rep); $('#tabAl').setAttribute('aria-selected', !rep);
+    var nr = listaReusables().length;
+    $('#nRepo').textContent = nr; $('#nAl').textContent = alumnos.length;
+    $('#tList').textContent = rep ? 'Repositorio' : 'Alumnos';
+    $('#cnt').textContent = rep ? (nr + (nr===1?' planificación':' planificaciones')) : (alumnos.length ? alumnos.length + (alumnos.length===1?' alumno':' alumnos') + ' · ' + planes.length + (planes.length===1?' planificación':' planificaciones') : '');
+    $('#rhint').hidden = !rep; $('#srch').hidden = rep;
+    if (rep){ buildRepoCols().forEach(function(c){ board.appendChild(c); }); board.scrollLeft = sl; return; }
+    var q = norm($('#qal').value), vis = q ? alumnos.filter(function(a){ return norm(a.nombre).indexOf(q)>=0 || a.codigo.indexOf(q.replace(/\s/g,''))>=0; }) : alumnos;
+    if (q && alumnos.length) $('#cnt').textContent = vis.length + ' de ' + alumnos.length + (alumnos.length===1?' alumno':' alumnos');
+    if (q && alumnos.length && !vis.length){ board.appendChild(el('div','empty','Ningún alumno coincide con "' + $('#qal').value.trim() + '".')); return; }
+    if (!alumnos.length){ var n0 = el('button','addcol','+ Nuevo alumno'); n0.type = 'button'; n0.addEventListener('click', function(){ openAlumno(); }); board.appendChild(el('div','empty','Todavía no hay alumnos. Creá el primero con "+ Nuevo alumno".')); board.appendChild(n0); return; }
+    vis.forEach(function(a){ board.appendChild(buildCol(a)); });
+    var na = el('button','addcol','+ Nuevo alumno'); na.type = 'button'; na.addEventListener('click', function(){ openAlumno(); }); board.appendChild(na);
     board.scrollLeft = sl;
   }
 
-  function buildRepo(){
-    var lista = listaReusables();
-    var col = el('div','colm repo');
-    var h = el('div','colh'); h.appendChild(el('b',null,'Repositorio')); h.appendChild(el('span','chip',String(lista.length))); col.appendChild(h);
-    col.appendChild(el('p','repohint','Todas las planificaciones que cargaste. Tocá una para asignarla a uno o varios alumnos, o arrastrala para cambiar el orden.'));
-    var cards = el('div','cards');
-    if (!lista.length) cards.appendChild(el('div','nocards','Todavía no hay planificaciones. Las que cargues a un alumno aparecen acá.'));
+  var collapsed = {}, editingCat = null;
+  async function renameCat(oldLabel, nuevo){
+    nuevo = title(nuevo); err('#lerr','');
+    if (!nuevo){ err('#lerr','Escribí el nombre de la categoría.'); return; }
+    if (nuevo===oldLabel){ editingCat = null; renderBoard(); return; }
+    var items = listaReusables().filter(function(o){ return norm(o.cat)===norm(oldLabel); });
+    try{
+      for (var i=0;i<items.length;i++){ var o = items[i];
+        await db.doc('plantillas/'+plantillaId(o.titulo)).set({titulo:o.titulo, detalle:o.detalle, actualizado:o.t||Date.now(), orden:o.key, cat:nuevo, sub:o.sub||''}); }
+      editingCat = null; toast('Categoría renombrada'); renderBoard();
+    }catch(e){ err('#lerr','No se pudo renombrar. Solo el dueño del artefacto puede modificar el repositorio.'); }
+  }
+  function tarjetaRepo(p){
+    var c = el('div','pcard'); c.tabIndex = 0; c.setAttribute('role','button'); c.setAttribute('aria-label','Asignar planificación '+p.titulo); c.style.cursor = 'pointer';
+    c.appendChild(el('b',null,p.titulo));
+    if (p.detalle) c.appendChild(el('span','d',p.detalle));
+    var act = el('div','cardact'), key = norm(p.titulo);
+    act.addEventListener('click', function(e){ e.stopPropagation(); }); act.addEventListener('keydown', function(e){ e.stopPropagation(); });
+    if (pendingRepo===key){
+      act.appendChild(el('span','warnline','Se quita del repositorio. Las ya asignadas a alumnos se mantienen.'));
+      act.appendChild(btn('Confirmar', function(){ delRepo(p); }, 'danger'));
+      act.appendChild(btn('Cancelar', function(){ pendingRepo = null; renderBoard(); }));
+    } else act.appendChild(btn('Eliminar', function(){ pendingRepo = key; renderBoard(); }, 'danger'));
+    c.appendChild(act);
+    function abrir(){ openCard('', null, p, true); }
+    c.addEventListener('click', abrir);
+    c.addEventListener('keydown', function(e){ if (e.key==='Enter' || e.key===' '){ e.preventDefault(); abrir(); } });
+    c.draggable = true; c.style.cursor = 'grab';
+    c.addEventListener('dragstart', function(e){ dragRepo = p.titulo; c.classList.add('drag'); try{ e.dataTransfer.setData('text/plain', p.titulo); e.dataTransfer.effectAllowed = 'move'; }catch(x){} });
+    c.addEventListener('dragend', function(){ dragRepo = null; c.classList.remove('drag'); clearOver(); });
+    c.addEventListener('dragover', function(e){ if (!dragRepo || norm(dragRepo)===norm(p.titulo)) return; e.preventDefault(); e.stopPropagation(); var g = c.closest('.grp, .colm'); if (g && !g.classList.contains('over')){ clearOver(); g.classList.add('over'); } });
+    c.addEventListener('drop', function(e){ if (!dragRepo) return; e.preventDefault(); e.stopPropagation(); clearOver(); moveRepo(dragRepo, p.titulo); });
+    return c;
+  }
+  function zonaRepo(node, cat, sub, host){
+    node.addEventListener('dragover', function(e){ if (!dragRepo) return; e.preventDefault(); e.stopPropagation(); node.classList.add('over'); });
+    node.addEventListener('dragleave', function(e){ if (!node.contains(e.relatedTarget)) node.classList.remove('over'); });
+    node.addEventListener('drop', function(e){ if (!dragRepo) return; e.preventDefault(); e.stopPropagation(); clearOver(); moveRepo(dragRepo, null, cat, sub); });
+  }
+  /* Tablero estilo Jira: una columna por categoría, subcategorías como franjas y planificaciones como tarjetas */
+  function buildRepoCols(){
+    var lista = listaReusables(), cats = {}, orden = [], out = [];
     lista.forEach(function(p){
-      var c = el('div','pcard'); c.tabIndex = 0; c.setAttribute('role','button'); c.setAttribute('aria-label','Asignar planificación '+p.titulo); c.style.cursor = 'pointer';
-      c.appendChild(el('b',null,p.titulo));
-      if (p.detalle) c.appendChild(el('span','d',p.detalle));
-      var act = el('div','cardact'), key = norm(p.titulo);
-      act.addEventListener('click', function(e){ e.stopPropagation(); }); act.addEventListener('keydown', function(e){ e.stopPropagation(); });
-      if (pendingRepo===key){
-        act.appendChild(el('span','warnline','Se quita del repositorio. Las ya asignadas a alumnos se mantienen.'));
-        act.appendChild(btn('Confirmar', function(){ delRepo(p); }, 'danger'));
-        act.appendChild(btn('Cancelar', function(){ pendingRepo = null; renderBoard(); }));
-      } else act.appendChild(btn('Eliminar', function(){ pendingRepo = key; renderBoard(); }, 'danger'));
-      c.appendChild(act);
-      function abrir(){ openCard('', null, p, true); }
-      c.addEventListener('click', abrir);
-      c.addEventListener('keydown', function(e){ if (e.key==='Enter' || e.key===' '){ e.preventDefault(); abrir(); } });
-      c.draggable = true; c.style.cursor = 'grab';
-      c.addEventListener('dragstart', function(e){ dragRepo = p.titulo; c.classList.add('drag'); try{ e.dataTransfer.setData('text/plain', p.titulo); e.dataTransfer.effectAllowed = 'move'; }catch(x){} });
-      c.addEventListener('dragend', function(){ dragRepo = null; c.classList.remove('drag'); clearOver(); });
-      c.addEventListener('dragover', function(e){ if (dragRepo && norm(dragRepo)!==norm(p.titulo)) e.preventDefault(); });
-      c.addEventListener('drop', function(e){ if (!dragRepo) return; e.preventDefault(); e.stopPropagation(); clearOver(); moveRepo(dragRepo, p.titulo); });
-      cards.appendChild(c);
+      var ck = p.cat ? norm(p.cat) : '', c = cats[ck];
+      if (!c){ c = cats[ck] = {label:p.cat||'', subs:{}, so:[], n:0}; orden.push(ck); }
+      var sk = p.sub ? norm(p.sub) : '', sg = c.subs[sk];
+      if (!sg){ sg = c.subs[sk] = {label:p.sub||'', items:[]}; c.so.push(sk); }
+      sg.items.push(p); c.n++;
     });
-    col.addEventListener('dragover', function(e){ if (!dragRepo) return; e.preventDefault(); col.classList.add('over'); });
-    col.addEventListener('dragleave', function(e){ if (!col.contains(e.relatedTarget)) col.classList.remove('over'); });
-    col.addEventListener('drop', function(e){ if (!dragRepo) return; e.preventDefault(); clearOver(); moveRepo(dragRepo, null); });
-    col.appendChild(cards);
-    var add = el('button','addcard','+ Agregar planificación'); add.type='button';
-    add.addEventListener('click', function(){ openCard('', null, null, true); });
-    col.appendChild(add);
-    return col;
+    function porNumero(x,y){ return x.titulo.localeCompare(y.titulo, 'es', {numeric:true, sensitivity:'base'}); }
+    orden.forEach(function(k){ var c = cats[k]; c.so.forEach(function(sk){ c.subs[sk].items.sort(porNumero); }); });
+    if (!cats['']){ cats[''] = {label:'', subs:{'':{label:'',items:[]}}, so:[''], n:0}; orden.push(''); }
+    orden.sort(function(a,b){ if (!a) return 1; if (!b) return -1; return a < b ? -1 : 1; });
+    orden.forEach(function(ck){
+      var c = cats[ck], col = el('div','colm repo catcol');
+      var h = el('div','colh');
+      if (c.label && editingCat===ck){
+        var f = el('form','catedit'), inp = el('input'); inp.type = 'text'; inp.maxLength = 40; inp.value = c.label; inp.setAttribute('aria-label','Nombre de la categoría'); inp.autocomplete = 'off';
+        var ok = el('button','btn sm pri','Guardar'); ok.type = 'submit';
+        var no = btn('Cancelar', function(){ editingCat = null; err('#lerr',''); renderBoard(); });
+        f.appendChild(inp); f.appendChild(ok); f.appendChild(no);
+        f.addEventListener('submit', function(e){ e.preventDefault(); renameCat(c.label, inp.value); });
+        f.addEventListener('keydown', function(e){ if (e.key==='Escape'){ editingCat = null; renderBoard(); } });
+        h.appendChild(f); setTimeout(function(){ inp.focus(); inp.select(); }, 0);
+      } else {
+        var nm = el('div','colname'); nm.appendChild(el('b',null,c.label || 'Sin categoría'));
+        if (c.label){ var pen = el('button','pen','\u270E'); pen.type = 'button'; pen.title = 'Editar nombre de la categoría'; pen.setAttribute('aria-label','Editar nombre de la categoría '+c.label);
+          pen.addEventListener('click', function(){ editingCat = ck; renderBoard(); }); nm.appendChild(pen); }
+        h.appendChild(nm); h.appendChild(el('span','chip',String(c.n)));
+      }
+      col.appendChild(h);
+      var cards = el('div','cards');
+      c.so.sort(function(a,b){ if (!a) return -1; if (!b) return 1; return a < b ? -1 : 1; });
+      c.so.forEach(function(sk){
+        var sg = c.subs[sk], box = cards;
+        if (sk){
+          box = el('div','grp'); zonaRepo(box, c.label, sg.label, box);
+          var key = 's:'+ck+'|'+sk, shut = !!collapsed[key];
+          var sb = el('button','subb'); sb.type = 'button'; sb.setAttribute('aria-expanded', String(!shut));
+          sb.appendChild(el('span','tri', shut ? '▶' : '▼')); sb.appendChild(el('span',null,sg.label)); sb.appendChild(el('span','chip',String(sg.items.length)));
+          sb.addEventListener('click', function(){ collapsed[key] = !collapsed[key]; renderBoard(); });
+          box.appendChild(sb); cards.appendChild(box);
+          if (shut) return;
+        }
+        sg.items.forEach(function(p){ box.appendChild(tarjetaRepo(p)); });
+      });
+      if (!c.n) cards.appendChild(el('div','nocards','Todavía no hay planificaciones sin categoría.'));
+      col.appendChild(cards);
+      zonaRepo(col, c.label, '', cards);
+      var add = el('button','addcard','+ Agregar planificación'); add.type='button';
+      add.addEventListener('click', function(){ openCard('', null, {titulo:'', detalle:'', cat:c.label, sub:''}, true); });
+      col.appendChild(add);
+      out.push(col);
+    });
+    var nc = el('button','addcol','+ Nueva categoría'); nc.type = 'button';
+    nc.addEventListener('click', function(){ openCard('', null, {titulo:'', detalle:'', cat:'', sub:''}, true); $('#pcat').focus(); });
+    out.push(nc);
+    return out;
   }
 
   function buildCol(a){
     var mine = planesDe(a.id);
-    var col = el('div','colm'); col.dataset.id = a.id;
+    var col = el('div','colm repo catcol alcol'); col.dataset.id = a.id;
     var h = el('div','colh'), nm = el('div','colname'); nm.appendChild(el('b',null,a.nombre));
     var pen = el('button','pen','\u270E'); pen.type = 'button'; pen.title = 'Editar nombre'; pen.setAttribute('aria-label','Editar nombre de '+a.nombre);
     pen.addEventListener('click', function(){ openAlumno(a); });
@@ -430,8 +1068,8 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     add.addEventListener('click', function(){ openCard(a.id, null); });
     col.appendChild(add);
 
-    col.addEventListener('dragover', function(e){ if (!dragId) return; e.preventDefault(); col.classList.add('over'); });
-    col.addEventListener('dragleave', function(e){ if (!col.contains(e.relatedTarget)) col.classList.remove('over'); });
+    col.addEventListener('dragover', function(e){ if (!dragId) return; e.preventDefault(); col.classList.add('over'); markEnd(cards); });
+    col.addEventListener('dragleave', function(e){ if (!col.contains(e.relatedTarget)){ col.classList.remove('over'); unmark(); } });
     col.addEventListener('drop', function(e){ if (!dragId) return; e.preventDefault(); clearOver(); movePlan(dragId, a.id, null); });
     return col;
   }
@@ -445,21 +1083,32 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     c.addEventListener('keydown', function(e){ if (e.key==='Enter' || e.key===' '){ e.preventDefault(); openCard(p.alumnoId, p); } });
     c.addEventListener('dragstart', function(e){ dragId = p.id; c.classList.add('drag'); try{ e.dataTransfer.setData('text/plain', p.id); e.dataTransfer.effectAllowed='move'; }catch(x){} });
     c.addEventListener('dragend', function(){ dragId = null; c.classList.remove('drag'); clearOver(); });
-    c.addEventListener('dragover', function(e){ if (dragId && dragId!==p.id) e.preventDefault(); });
-    c.addEventListener('drop', function(e){ if (!dragId) return; e.preventDefault(); e.stopPropagation(); clearOver(); movePlan(dragId, p.alumnoId, p.id); });
+    c.addEventListener('dragover', function(e){ if (!dragId || dragId===p.id) return; e.preventDefault(); e.stopPropagation(); mark(c, isAfter(e,c) ? 'after' : 'before'); });
+    c.addEventListener('drop', function(e){ if (!dragId) return; e.preventDefault(); e.stopPropagation(); var af = isAfter(e,c); clearOver(); movePlan(dragId, p.alumnoId, p.id, af); });
     return c;
   }
-  function clearOver(){ document.querySelectorAll('.colm.over').forEach(function(c){ c.classList.remove('over'); }); }
+  /* Indicador de dónde se inserta la tarjeta que se arrastra */
+  function unmark(){ document.querySelectorAll('.ins-a,.ins-b').forEach(function(n){ n.classList.remove('ins-a','ins-b'); }); }
+  function mark(node, pos){ unmark(); if (node) node.classList.add(pos==='after' ? 'ins-a' : 'ins-b'); }
+  function isAfter(e, c){ var r = c.getBoundingClientRect(); return (e.clientY - r.top) > r.height/2; }
+  function markEnd(host){
+    var cs = host.querySelectorAll(':scope > .pcard');
+    if (cs.length) return mark(cs[cs.length-1], 'after');
+    var f = host.firstElementChild;
+    if (f) mark(f, f.classList.contains('subb') ? 'after' : 'before');
+  }
+  function clearOver(){ unmark(); document.querySelectorAll('.colm.over,.grp.over').forEach(function(c){ c.classList.remove('over'); }); }
 
-  async function movePlan(id, alumnoId, beforeId){
+  async function movePlan(id, alumnoId, beforeId, after){
     if (beforeId===id) return;
     var list = planes.filter(function(p){ return p.alumnoId===alumnoId && p.id!==id; });
     var orden;
     if (beforeId){
       var i = list.findIndex(function(p){ return p.id===beforeId; });
       if (i<0) return;
-      var tgt = list[i], prev = list[i-1];
-      orden = prev ? (prev.orden+tgt.orden)/2 : tgt.orden-1000;
+      var tgt = list[i], prev = list[i-1], next = list[i+1];
+      if (after) orden = next ? (tgt.orden+next.orden)/2 : Math.max(Date.now(), tgt.orden+1);
+      else orden = prev ? (prev.orden+tgt.orden)/2 : tgt.orden-1000;
     } else {
       var last = list[list.length-1];
       orden = Math.max(Date.now(), last ? last.orden+1 : 0);
@@ -542,8 +1191,8 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
   function plantillaId(t){ return 'p' + hashStr(norm(t)); }
   function listaReusables(){
     var map = {};
-    planes.forEach(function(p){ if (p.titulo) map[norm(p.titulo)] = {titulo:p.titulo, detalle:p.detalle, t:p.creado, orden:null}; });
-    plantillas.forEach(function(p){ if (p.titulo) map[norm(p.titulo)] = p.eliminada ? {deleted:true} : {titulo:p.titulo, detalle:p.detalle, t:p.actualizado, orden:p.orden}; });
+    planes.forEach(function(p){ if (p.titulo) map[norm(p.titulo)] = {titulo:p.titulo, detalle:p.detalle, t:p.creado, orden:null, cat:'', sub:''}; });
+    plantillas.forEach(function(p){ if (p.titulo) map[norm(p.titulo)] = p.eliminada ? {deleted:true} : {titulo:p.titulo, detalle:p.detalle, t:p.actualizado, orden:p.orden, cat:p.cat||'', sub:p.sub||''}; });
     return Object.keys(map).map(function(k){ return map[k]; }).filter(function(o){ return !o.deleted; }).map(function(o){ o.key = (o.orden!==null) ? o.orden : -o.t; return o; }).sort(function(x,y){ return x.key - y.key; });
   }
   var dragRepo = null, pendingRepo = null;
@@ -552,22 +1201,32 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     try{ await db.doc('plantillas/'+plantillaId(p.titulo)).set({titulo:p.titulo, detalle:p.detalle, actualizado:Date.now(), eliminada:true}); toast('Quitada del repositorio'); }
     catch(e){ err('#lerr','No se pudo eliminar. Solo el dueño del artefacto puede modificar el repositorio.'); renderBoard(); }
   }
-  async function moveRepo(src, before){
+  async function moveRepo(src, before, cat, sub, after){
     var list = listaReusables(), me = list.find(function(x){ return norm(x.titulo)===norm(src); });
     if (!me) return;
     var rest = list.filter(function(x){ return x!==me; }), orden;
     if (before){
       var i = rest.findIndex(function(x){ return norm(x.titulo)===norm(before); });
       if (i<0) return;
-      var tgt = rest[i], prev = rest[i-1];
-      orden = prev ? (prev.key+tgt.key)/2 : tgt.key-1000;
+      var tgt = rest[i], prev = rest[i-1], next = rest[i+1];
+      if (after) orden = next ? (tgt.key+next.key)/2 : tgt.key+1000;
+      else orden = prev ? (prev.key+tgt.key)/2 : tgt.key-1000;
+      cat = tgt.cat; sub = tgt.sub;
     } else {
       var last = rest[rest.length-1]; orden = last ? last.key+1000 : -Date.now();
     }
     err('#lerr','');
-    try{ await db.doc('plantillas/'+plantillaId(me.titulo)).set({titulo:me.titulo, detalle:me.detalle, actualizado:me.t||Date.now(), orden:orden}); }
+    try{ await db.doc('plantillas/'+plantillaId(me.titulo)).set({titulo:me.titulo, detalle:me.detalle, actualizado:me.t||Date.now(), orden:orden, cat:cat||'', sub:sub||''}); }
     catch(e){ err('#lerr','No se pudo mover la planificación del repositorio. Solo el dueño del artefacto puede modificarlo.'); }
   }
+  function catDe(t){ var x = listaReusables().find(function(o){ return norm(o.titulo)===norm(t); }); return x ? {cat:x.cat, sub:x.sub} : {cat:'', sub:''}; }
+  function fillCatLists(){
+    var cats = {}, subs = {}, cur = norm($('#pcat').value);
+    listaReusables().forEach(function(o){ if (o.cat){ cats[norm(o.cat)] = o.cat; if (o.sub && (!cur || norm(o.cat)===cur)) subs[norm(o.sub)] = o.sub; } });
+    function fill(id, m){ var dl = $(id); dl.textContent = ''; Object.keys(m).sort().forEach(function(k){ var o = document.createElement('option'); o.value = m[k]; dl.appendChild(o); }); }
+    fill('#dlcat', cats); fill('#dlsub', subs);
+  }
+  $('#pcat').addEventListener('input', fillCatLists);
   function buildReuso(){
     var sel = $('#preuso'); sel.textContent = '';
     reusables = listaReusables();
@@ -578,13 +1237,15 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
   $('#preuso').addEventListener('change', function(){
     var v = $('#preuso').value, p = v==='' ? null : reusables[Number(v)];
     if (!p) return;
-    $('#ptit').value = p.titulo; $('#pdet').value = p.detalle;
+    $('#ptit').value = p.titulo; $('#pdet').value = p.detalle; $('#pcat').value = p.cat||''; $('#psub').value = p.sub||''; fillCatLists();
   });
   function openCard(alumnoId, p, pre, repo){
     editing = p; delArmed = false; err('#merr',''); repoMode = !!repo && !p;
     $('#mtit').textContent = p ? 'Editar planificación' : (repoMode ? 'Nueva planificación en el repositorio' : 'Nueva planificación');
     $('#pmovl').textContent = repoMode ? 'Asignar a alumnos (opcional)' : 'Alumnos';
     $('#ptit').value = p ? p.titulo : (pre ? pre.titulo : ''); $('#pdet').value = p ? p.detalle : (pre ? pre.detalle : '');
+    var cs = p ? catDe(p.titulo) : (pre ? {cat:pre.cat||'', sub:pre.sub||''} : {cat:'', sub:''});
+    $('#pcat').value = cs.cat; $('#psub').value = cs.sub; fillCatLists();
     $('#preuf').hidden = !!p || !buildReuso();
     selIds = alumnoId ? [alumnoId] : []; buildDD(); $('#pmovp').hidden = true; $('#pmovb').setAttribute('aria-expanded','false');
     var d = $('#pdel'); d.hidden = !p; d.textContent = 'Eliminar';
@@ -624,7 +1285,8 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     var tit = title($('#ptit').value);
     if (!tit){ err('#merr','Escribile un título a la planificación.'); return; }
     if (!db){ err('#merr','No hay conexión con el almacenamiento.'); return; }
-    var targets = selIds.slice(), fec = hoy(), det = $('#pdet').value.trim();
+    var targets = selIds.slice(), fec = hoy(), det = $('#pdet').value.trim(), cat = title($('#pcat').value), sub = title($('#psub').value);
+    if (sub && !cat){ err('#merr','Para usar una subcategoría elegí también la categoría.'); return; }
     if (!targets.length && !repoMode){ err('#merr','Elegí al menos un alumno.'); return; }
     var repetido = planes.some(function(x){ return (!editing || x.id!==editing.id) && norm(x.titulo)===norm(tit) && x.detalle.trim()!==det.trim(); });
     var rep2 = !repetido && plantillas.some(function(x){ return !x.eliminada && norm(x.titulo)===norm(tit) && x.detalle.trim()!==det.trim() && !(editing && norm(editing.titulo)===norm(tit)); });
@@ -645,7 +1307,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
         /* una copia por cada alumno elegido */
         await addPlanTo(targets, {titulo:tit, detalle:det, fecha:fec});
       }
-      try{ var pid = plantillaId(tit), ex = plantillas.find(function(x){ return x.id===pid; }); await db.doc('plantillas/'+pid).set({titulo:tit, detalle:det, actualizado:Date.now(), orden:(ex && ex.orden!==null ? ex.orden : -Date.now())}); }catch(e){}
+      try{ var pid = plantillaId(tit), ex = plantillas.find(function(x){ return x.id===pid; }); await db.doc('plantillas/'+pid).set({titulo:tit, detalle:det, actualizado:Date.now(), orden:(ex && ex.orden!==null ? ex.orden : -Date.now()), cat:cat, sub:sub}); }catch(e){}
       closeCard(); toast(!targets.length ? 'Guardada en el repositorio' : (targets.length>1 ? 'Planificación guardada para '+targets.length+' alumnos' : 'Planificación guardada'));
     }catch(x){ err('#merr','No se pudo guardar. Solo el dueño del artefacto puede modificar planificaciones.'); }
     $('#psav').disabled = false;
@@ -841,11 +1503,12 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
 
   /* ---------- Arranque ---------- */
   (async function(){
-    var seed = null, strict = false;
-    try{ var r = await fetch('alumnos.json', {cache:'no-store'}); if (r.ok){ seed = await r.json(); strict = true; } }catch(e){}
-    if (!seed){ try{ seed = JSON.parse($('#seed').textContent||'null'); }catch(e){} }
+    /* Los datos vienen dentro de este mismo archivo (#seed). Si alumnos.json es más nuevo, se usa ese. */
+    var seed = null;
+    try{ seed = JSON.parse($('#seed').textContent||'null'); }catch(e){}
     if (!seed || !seed.cols) seed = {at:0, cols:{alumnos:[], planificaciones:[], plantillas:[]}};
-    db = makeLocalDb(seed, strict);
+    try{ var r = await fetch('alumnos.json', {cache:'no-store'}); if (r.ok){ var j = await r.json(); if (j && j.cols && Number(j.at) > Number(seed.at||0)) seed = j; } }catch(e){}
+    db = makeLocalDb(seed, true);
     $('#pubwarn').hidden = !db.isDirty(); db.onChange(function(d){ $('#pubwarn').hidden = !d; });
     var rol = load('rol');
     if (rol==='coach') enterCoach();
