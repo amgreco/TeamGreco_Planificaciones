@@ -815,7 +815,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script type="application/json" id="seed">{
- "at": 1797787014489,
+ "at": 1797810315091,
  "cols": {
   "alumnos": [
    {
@@ -1035,18 +1035,6 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
        "pts": "",
        "sq": "105",
        "t": 1797786450154,
-       "total": ""
-      },
-      {
-       "anio": "2026",
-       "bp": "60",
-       "comp": "En GYM (Conmigo) 62,2",
-       "dl": "142.5",
-       "id": "cmxw3lv5cymh1",
-       "peso": "",
-       "pts": "",
-       "sq": "100",
-       "t": 1797786403828,
        "total": ""
       },
       {
@@ -4431,7 +4419,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
   function parsePlan(p){
     var secs = [], cur = null, seen = {};
     function open(t){ cur = {titulo:t, warm:[], items:[]}; secs.push(cur); }
-    String(p.detalle||'').split(/\r?\n/).forEach(function(raw){
+    String(p.detalle||'').replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g,'').split(/\r?\n/).forEach(function(raw){
       var line = raw.trim(); if (!line) return;
       if (/^d[ií]a\s*\d+/i.test(line)){ open(line); return; }
       var m = /^[-–•]\s*(.+)$/.exec(line);
@@ -4446,7 +4434,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
   /* Vista del alumno: solo se separa por día; el resto del texto se muestra tal cual lo escribió el coach */
   function diasDe(p){
     var out = [], cur = null;
-    String(p.detalle||'').split(/\r?\n/).forEach(function(raw){
+    String(p.detalle||'').replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g,'').split(/\r?\n/).forEach(function(raw){
       var line = raw.replace(/\s+$/,'').replace(/^\s+/,'');
       if (/^d[ií]a\s*\d+/i.test(line)){ cur = {titulo:line, lineas:[]}; out.push(cur); return; }
       if (!line){ if (cur && cur.lineas.length && cur.lineas[cur.lineas.length-1]!=='') cur.lineas.push(''); return; }  /* respeta los renglones en blanco (uno solo) */
@@ -5767,7 +5755,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
   function buildFbLectura(p, txt){ var w = el('div','histres'); w.appendChild(el('b',null,'Tu feedback')); w.appendChild(el('pre',null,txt!==undefined ? txt : fbLoad(p))); return w; }
   /* Lee el texto que el coach pegó (mismo formato que el que arma el alumno: "ejercicio /80kg - comentario" y "Feedback: ...") y lo vuelve campos de la planificación */
   function parseResultado(p, dias){
-    var res = {regs:{}, marks:{}, fb:'', n:0}, txt = String(p.resultado||'').replace(/\r\n?/g,'\n'), fi = txt.search(/(^|\n)\s*Feedback\s*:/i);
+    var res = {regs:{}, marks:{}, fb:'', n:0}, txt = String(p.resultado||'').replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g,'').replace(/\r\n?/g,'\n'), fi = txt.search(/(^|\n)\s*Feedback\s*:/i);
     if (fi>=0){ res.fb = txt.slice(fi).replace(/^\s*Feedback\s*:\s*/i,'').trim(); txt = txt.slice(0, fi); }
     var pl = txt.split('\n').map(function(x){ return x.replace(/\s+$/,'').replace(/^\s+/,''); }), used = {};
     (dias||[]).forEach(function(d){ d.lineas.forEach(function(l, li){
