@@ -817,7 +817,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script type="application/json" id="seed">{
- "at": 1798423637344,
+ "at": 1798426581906,
  "cols": {
   "alumnos": [
    {
@@ -6030,7 +6030,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
   }
   function buildFbLectura(p, txt){ var w = el('div','histres'); w.appendChild(el('b',null,'Tu feedback')); w.appendChild(el('pre',null,txt!==undefined ? txt : fbLoad(p))); return w; }
   /* Lee el texto que el coach pegó (mismo formato que el que arma el alumno: "ejercicio /80kg - comentario" y "Feedback: ...") y lo vuelve campos de la planificación */
-  function parseResultado(p, dias){
+  function nameKey(l){ var k = String(l||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').replace(/\b(x|kg|rpe|rir|reps?|series?|serie|min|seg)\b/g,' ').replace(/\s+/g,' ').trim(); return k; } function prevKgMap(p, regsLocal){ var out = {}; try{ (misPlanes||[]).forEach(function(q){ if (q.id===p.id || !(q.creado < p.creado)) return; var dd = diasDe(q); if (!dd) return; var rr = q.resultado ? parseResultado(q, dd).regs : regsLocal, cnt = {}; dd.forEach(function(d){ d.lineas.forEach(function(l, li){ if (!l || esTitulo(l)) return; var nk = nameKey(l); if (!nk) return; var oc = cnt[nk] === undefined ? 0 : cnt[nk]+1; cnt[nk] = oc; var r = rr[q.id+'|'+d.titulo+'|'+li+'|'+hashStr(l)]; if (r && r.kg){ var k = nk+'|'+oc; if (!(k in out)) out[k] = r.kg; } }); }); }); }catch(e){} return out; } function parseResultado(p, dias){
     var res = {regs:{}, marks:{}, fb:'', n:0}, txt = String(p.resultado||'').replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g,'').replace(/\r\n?/g,'\n'), fi = txt.search(/(^|\n)\s*Feedback\s*:/i);
     if (fi>=0){ res.fb = txt.slice(fi).replace(/^\s*Feedback\s*:\s*/i,'').trim(); txt = txt.slice(0, fi); }
     var pl = txt.split('\n').map(function(x){ return x.replace(/\s+$/,'').replace(/^\s+/,''); }), used = {};
@@ -6065,7 +6065,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     if (res) box.appendChild(el('div','oldnote','Tu coach ya cargó los resultados de esta planificación: se ven completos y no se pueden editar.'));
     else if (!ult) box.appendChild(el('div','oldnote','Planificación anterior: solo se puede ver. Para cargar kilos, comentarios y feedback usá la última planificación.'));
     if (dias){
-      var marks = res ? res.marks : chkLoad(p.alumnoId), regs = res ? res.regs : regLoad(p.alumnoId);  /* un único juego de datos compartido por todos los días, así guardar un día no pisa a otro */
+      var marks = res ? res.marks : chkLoad(p.alumnoId), regs = res ? res.regs : regLoad(p.alumnoId); var pm = ult ? prevKgMap(p, regs) : null, occC = {};  /* un único juego de datos compartido por todos los días, así guardar un día no pisa a otro */
       dias.forEach(function(d){
         var blk = el('div','dayblock'), keys = [], cnt = el('span','chkcnt');
         if (d.titulo){ var h = el('h4',null,d.titulo); h.appendChild(cnt); blk.appendChild(h); }
@@ -6083,7 +6083,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
           nt.type = 'text'; nt.placeholder = 'Comentario'; nt.value = r.nota||''; nt.className = 'ntin'; nt.maxLength = 300; nt.autocomplete = 'off'; nt.setAttribute('aria-label','Comentario'); nt.disabled = !ult;
           function guardaReg(){ var kv = kg.value.trim(), nv = nt.value.trim(); if (kv || nv) regs[key] = {kg:kv, nota:nv}; else delete regs[key]; regSave(p.alumnoId, regs); }
           kg.addEventListener('input', guardaReg); nt.addEventListener('input', guardaReg);
-          ex.appendChild(cb); ex.appendChild(kg); ex.appendChild(nt); row.appendChild(ex); tx.appendChild(row);
+          if (pm){ var nk = nameKey(l), oc = 0; if (nk){ oc = occC[nk] === undefined ? 0 : occC[nk]+1; occC[nk] = oc; var pv = pm[nk+'|'+oc]; if (pv){ kg.placeholder = pv; kg.title = 'Semana anterior: '+pv+(/kg/i.test(pv) ? '' : ' kg'); } } } ex.appendChild(cb); ex.appendChild(kg); ex.appendChild(nt); row.appendChild(ex); tx.appendChild(row);
         }); blk.appendChild(tx); upd();
         var sv = el('div','daysave'), sb = el('button','btn pri savebtn','Guardar' + (d.titulo ? ' · ' + d.titulo : '')), ss = el('span','savest'); sb.type = 'button';
         sb.addEventListener('click', function(){ chkSave(p.alumnoId, marks); regSave(p.alumnoId, regs); var h = new Date(); ss.textContent = '✓ Guardado en este dispositivo · ' + String(h.getHours()).padStart(2,'0') + ':' + String(h.getMinutes()).padStart(2,'0'); toast('Guardado en este dispositivo'); });
